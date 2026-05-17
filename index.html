@@ -1,0 +1,2437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CyberDSA — Interactive DSA Reference</title>
+<meta name="description" content="Interactive reference and learning hub for Singly-Linked Lists, Doubly-Linked Lists, Stacks, and Queues." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/base16/dracula.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+
+<style>
+:root{
+  --base:#1e1e2e;--mantle:#181825;--crust:#11111b;
+  --surface0:#313244;--surface1:#45475a;--surface2:#585b70;
+  --overlay0:#6c7086;--overlay2:#9399b2;
+  --text:#cdd6f4;--subtext1:#bac2de;
+  --lavender:#b4befe;--blue:#89b4fa;--sapphire:#74c7ec;--sky:#89dceb;
+  --teal:#94e2d5;--green:#a6e3a1;--yellow:#f9e2af;--peach:#fab387;
+  --red:#f38ba8;--pink:#f5c2e7;--mauve:#cba6f7;
+  --sb-width:260px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--base);color:var(--text);font-family:"Inter",system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+body{min-height:100vh}
+a{color:var(--lavender);text-decoration:none}
+a:hover{color:var(--blue)}
+h1,h2,h3,h4{font-family:"Space Grotesk","Inter",sans-serif;letter-spacing:-.01em;margin:0 0 .4em}
+h2{color:var(--mauve);font-size:1.65rem}
+h3{color:var(--subtext1);font-size:1.15rem;margin-top:1.4em}
+code,pre,kbd{font-family:"JetBrains Mono",ui-monospace,monospace}
+button{font-family:inherit;cursor:pointer}
+
+/* Progress bar */
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--mauve),var(--blue));z-index:200;transition:width .1s linear}
+
+/* Layout */
+.app{display:grid;grid-template-columns:var(--sb-width) 1fr;min-height:100vh}
+.sidebar{background:var(--mantle);border-right:1px solid var(--surface0);position:sticky;top:0;height:100vh;overflow-y:auto;padding:1.4rem 1rem 2rem}
+.sb-brand{font-family:"Space Grotesk";font-weight:700;font-size:1.15rem;color:var(--mauve);padding:.2rem .4rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--surface0);margin-bottom:1rem}
+.sb-brand .dot{width:10px;height:10px;border-radius:50%;background:var(--mauve);box-shadow:0 0 0 4px rgba(203,166,247,.18)}
+.sb-group{margin:.8rem 0}
+.sb-group-title{text-transform:uppercase;letter-spacing:.08em;font-size:.72rem;color:var(--overlay2);padding:.25rem .55rem;margin-top:.4rem}
+.sb-link{display:block;color:var(--subtext1);padding:.42rem .7rem;border-radius:6px;font-size:.92rem;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.sb-link:hover{background:var(--surface0);color:var(--text)}
+.sb-link.active{background:rgba(203,166,247,.12);color:var(--mauve);border-left-color:var(--mauve)}
+.sb-sub{padding-left:.8rem}
+.sb-sub .sb-link{font-size:.85rem;padding:.32rem .7rem;color:var(--overlay2)}
+.sb-sub .sb-link.active{color:var(--blue);border-left-color:var(--blue)}
+
+.main{padding:1.4rem clamp(1rem,3vw,2.4rem) 4rem;max-width:1100px;width:100%}
+
+/* Header */
+.hdr h1{font-size:clamp(2rem,4vw,2.8rem);color:var(--mauve);margin:0 0 .25rem;font-weight:700}
+.hdr .subtitle{color:var(--subtext1);font-size:1.05rem;margin:0 0 .9rem}
+.hdr .credit{display:inline-flex;align-items:center;gap:.45rem;background:var(--surface0);color:var(--sapphire);padding:.4rem .8rem;border-radius:999px;font-size:.85rem;font-weight:500;margin-bottom:1rem;border:1px solid var(--surface1)}
+.hdr .credit::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sapphire);box-shadow:0 0 0 3px rgba(116,199,236,.2)}
+.hdr p.intro{color:var(--overlay2);max-width:780px;margin:.4rem 0 1.6rem}
+
+/* Section card */
+.card{background:var(--mantle);border:1px solid var(--surface0);border-left:3px solid var(--mauve);border-radius:12px;padding:1.4rem 1.2rem 1.6rem;margin:1.4rem 0;opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+.card.in{opacity:1;transform:translateY(0)}
+.card h2{display:flex;align-items:center;gap:.55rem}
+.card h2 .ico{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;background:rgba(203,166,247,.12);border-radius:8px;color:var(--mauve);font-size:1rem}
+.card p{color:var(--subtext1)}
+.lead{color:var(--subtext1);max-width:78ch}
+
+/* Topic separator */
+.topic-banner{display:flex;align-items:center;gap:.6rem;margin:2.2rem 0 .4rem;color:var(--lavender);font-family:"Space Grotesk";font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+.topic-banner::after{content:"";flex:1;height:1px;background:linear-gradient(to right,var(--surface1),transparent)}
+
+/* Complexity badge */
+.cx{display:inline-block;padding:.18rem .55rem;border-radius:999px;font-family:"JetBrains Mono";font-size:.78rem;font-weight:600;color:var(--crust);margin-right:.3rem;margin-top:.1rem}
+.cx-1{background:var(--green)}.cx-log{background:var(--yellow)}.cx-n{background:var(--peach)}.cx-n2{background:var(--red)}
+.cx-row{margin:.4rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem}
+
+/* Visualizer */
+.viz{background:var(--crust);border:1px solid var(--surface0);border-radius:10px;padding:1rem;margin:1rem 0 .8rem}
+.viz-canvas{width:100%;overflow-x:auto;background:var(--base);border:1px solid var(--surface0);border-radius:8px}
+.viz-canvas svg{display:block;min-width:100%}
+.viz-step-text{margin:.7rem 0 .6rem;padding:.6rem .8rem;background:rgba(137,180,250,.08);border-left:3px solid var(--blue);border-radius:6px;color:var(--text);font-size:.93rem;min-height:2.6em}
+.viz-step-text .kbd{background:var(--surface0);padding:.06rem .35rem;border-radius:4px;color:var(--lavender);font-family:"JetBrains Mono";font-size:.85em}
+.viz-controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.viz-controls button{background:var(--surface0);color:var(--text);border:1px solid var(--surface1);padding:.4rem .75rem;border-radius:6px;font-size:.85rem;transition:background .15s,color .15s,border-color .15s}
+.viz-controls button:hover{background:var(--mauve);color:var(--crust);border-color:var(--mauve)}
+.viz-controls button.primary{background:var(--mauve);color:var(--crust);border-color:var(--mauve)}
+.viz-controls button.primary:hover{background:var(--blue);border-color:var(--blue)}
+.viz-controls button:disabled{opacity:.4;cursor:not-allowed}
+.viz-step-counter{font-family:"JetBrains Mono";font-size:.82rem;color:var(--overlay2);min-width:90px;text-align:center}
+
+/* Node styles (SVG via CSS classes don't carry, so we use inline attributes) */
+
+/* Code block */
+.codeblock{background:var(--crust);border:1px solid var(--surface0);border-radius:10px;overflow:hidden;margin:1rem 0}
+.code-header{display:flex;justify-content:space-between;align-items:center;padding:.5rem .8rem;background:var(--mantle);border-bottom:1px solid var(--surface0);font-family:"JetBrains Mono";font-size:.83rem;color:var(--overlay2)}
+.code-header .filename{color:var(--sapphire)}
+.code-header .copy-btn{background:var(--surface0);color:var(--subtext1);border:1px solid var(--surface1);padding:.25rem .55rem;border-radius:5px;font-size:.78rem;transition:background .15s,color .15s}
+.code-header .copy-btn:hover{background:var(--mauve);color:var(--crust);border-color:var(--mauve)}
+.code-header .copy-btn.ok{background:var(--green);color:var(--crust);border-color:var(--green)}
+.code-body{display:flex;font-family:"JetBrains Mono";font-size:.82rem;line-height:1.55;overflow-x:auto;background:#11111b}
+.code-body .line-numbers{flex:0 0 auto;padding:.8rem .55rem .8rem .7rem;text-align:right;color:var(--overlay0);user-select:none;border-right:1px solid var(--surface0);background:var(--mantle)}
+.code-body .line-numbers div{height:1.55em}
+.code-body pre{margin:0;padding:.8rem 1rem;flex:1;overflow:visible;background:transparent !important;color:var(--text)}
+.code-body pre code{background:transparent !important;padding:0;display:block}
+.code-line{display:block;padding:0 .35rem;margin:0 -1rem 0 -.35rem;border-left:3px solid transparent;transition:background .25s,border-color .25s}
+.code-line.active{background:rgba(203,166,247,.14);border-left-color:var(--mauve)}
+
+/* override hljs colors lightly to match palette */
+.hljs-keyword,.hljs-built_in{color:var(--mauve)}
+.hljs-string{color:var(--green)}
+.hljs-number{color:var(--peach)}
+.hljs-title,.hljs-class .hljs-title,.hljs-title.class_,.hljs-title.function_{color:var(--blue)}
+.hljs-comment{color:var(--overlay0);font-style:italic}
+.hljs-type,.hljs-params,.hljs-variable{color:var(--text)}
+.hljs-meta{color:var(--yellow)}
+
+/* RPN */
+.rpn{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+.rpn input{flex:1;min-width:180px;background:var(--crust);border:1px solid var(--surface1);color:var(--text);padding:.55rem .7rem;border-radius:6px;font-family:"JetBrains Mono";font-size:.9rem}
+.rpn input:focus{outline:none;border-color:var(--mauve)}
+.rpn button{background:var(--mauve);color:var(--crust);border:1px solid var(--mauve);padding:.55rem 1rem;border-radius:6px;font-weight:600}
+.rpn button:hover{background:var(--blue);border-color:var(--blue)}
+.rpn-output{margin-top:.5rem;padding:.5rem .7rem;background:rgba(166,227,161,.08);border-left:3px solid var(--green);border-radius:6px;font-family:"JetBrains Mono";font-size:.9rem;color:var(--green);min-height:1.6em;word-break:break-word}
+.rpn-output.err{color:var(--red);background:rgba(243,139,168,.08);border-left-color:var(--red)}
+
+/* Cheat sheet */
+.cheat-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--surface0);background:var(--crust)}
+table.cheat{width:100%;border-collapse:collapse;font-size:.88rem;min-width:680px}
+table.cheat thead th{position:sticky;top:0;background:var(--mantle);color:var(--lavender);font-family:"Space Grotesk";font-weight:600;text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--surface0);z-index:1}
+table.cheat tbody td{padding:.55rem .8rem;border-bottom:1px solid var(--surface0);vertical-align:middle}
+table.cheat tbody tr:hover{background:rgba(180,190,254,.04)}
+table.cheat td:first-child{color:var(--subtext1);font-weight:500}
+
+/* Back to top */
+#to-top{position:fixed;bottom:1.2rem;right:1.2rem;background:var(--mauve);color:var(--crust);width:44px;height:44px;border-radius:50%;border:none;font-size:1.1rem;display:none;align-items:center;justify-content:center;z-index:150;box-shadow:0 6px 18px rgba(0,0,0,.4);transition:background .15s,transform .15s}
+#to-top:hover{background:var(--blue);transform:translateY(-2px)}
+#to-top.show{display:flex}
+
+/* Footer */
+footer{background:var(--crust);color:var(--overlay2);padding:1.4rem 1.2rem;text-align:center;margin-top:3rem;border-top:1px solid var(--surface0);font-size:.85rem}
+footer .ftr-1{color:var(--subtext1);font-family:"Space Grotesk";font-weight:600;margin-bottom:.25rem}
+footer a{color:var(--lavender)}
+
+/* Hamburger */
+.hamburger{display:none;position:fixed;top:.7rem;left:.7rem;z-index:160;background:var(--surface0);color:var(--text);border:1px solid var(--surface1);width:40px;height:40px;border-radius:8px;align-items:center;justify-content:center;font-size:1.1rem}
+.sb-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:140}
+
+/* Mobile */
+@media (max-width: 768px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;top:0;left:-300px;width:260px;height:100vh;z-index:150;transition:left .25s ease;box-shadow:6px 0 20px rgba(0,0,0,.4)}
+  .sidebar.open{left:0}
+  .sb-backdrop.show{display:block}
+  .hamburger{display:flex}
+  .main{padding-top:3.6rem}
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important}
+  .card{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+<div class="sb-backdrop" id="sb-backdrop"></div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand"><span class="dot"></span> CyberDSA</div>
+
+    <div class="sb-group">
+      <div class="sb-group-title">Singly-Linked Lists</div>
+      <a class="sb-link" href="#sll-overview">Overview</a>
+      <div class="sb-sub">
+        <a class="sb-link" href="#sll-traversal">Traversal &amp; Length</a>
+        <a class="sb-link" href="#sll-insert">Insertion</a>
+        <a class="sb-link" href="#sll-delete">Deletion</a>
+        <a class="sb-link" href="#sll-search">Search &amp; Swap</a>
+      </div>
+    </div>
+
+    <div class="sb-group">
+      <div class="sb-group-title">Doubly-Linked Lists</div>
+      <a class="sb-link" href="#dll-overview">Overview</a>
+      <div class="sb-sub">
+        <a class="sb-link" href="#dll-traversal">Traversal</a>
+        <a class="sb-link" href="#dll-insert">Insertion</a>
+        <a class="sb-link" href="#dll-delete">Deletion</a>
+        <a class="sb-link" href="#sll-vs-dll">SLL vs DLL</a>
+      </div>
+    </div>
+
+    <div class="sb-group">
+      <div class="sb-group-title">Stacks</div>
+      <a class="sb-link" href="#stack-overview">Overview &amp; Apps</a>
+      <div class="sb-sub">
+        <a class="sb-link" href="#stack-array">Array Implementation</a>
+        <a class="sb-link" href="#stack-list">Linked List Implementation</a>
+        <a class="sb-link" href="#rpn">Reverse Polish Notation</a>
+      </div>
+    </div>
+
+    <div class="sb-group">
+      <div class="sb-group-title">Queues</div>
+      <a class="sb-link" href="#queue-overview">Overview &amp; Apps</a>
+      <div class="sb-sub">
+        <a class="sb-link" href="#queue-array-naive">Array (Naive)</a>
+        <a class="sb-link" href="#queue-array-cyclic">Cyclic Array</a>
+        <a class="sb-link" href="#queue-list">Linked List</a>
+      </div>
+    </div>
+
+    <div class="sb-group">
+      <a class="sb-link" href="#cheat">Complexity Cheat Sheet</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="hdr">
+      <h1>CyberDSA</h1>
+      <p class="subtitle">Interactive DSA Reference — Linked Lists, Stacks &amp; Queues</p>
+      <span class="credit">Khaled Sokkar — Teaching Assistant at FCAI &amp; Offensive Security Engineer</span>
+      <p class="intro">A focused, animated walkthrough of the four foundational linear data structures: singly- and doubly-linked lists, stacks, and queues. Every operation is broken into discrete steps with a live visual diagram, a complete Java implementation, and synchronized code highlighting so you can see exactly which line is running at each moment.</p>
+    </header>
+
+    <!-- ===================== SLL ===================== -->
+    <div class="topic-banner">1 · Singly-Linked Lists</div>
+
+    <section class="card" id="sll-overview">
+      <h2><span class="ico">→</span> Overview</h2>
+      <p class="lead">A <strong>singly-linked list (SLL)</strong> chains nodes together by storing in each node an <em>element</em> and a <em>successor reference</em> (<code>succ</code>) pointing to the next node. The list as a whole only needs a single handle on the first node — the <code>head</code>. The last node's <code>succ</code> is <code>null</code> (∅).</p>
+      <p>Unlike arrays, nodes live anywhere in memory and reach each other only through the chain. That is why nearly every algorithm on SLLs walks the list one link at a time. Insertion and deletion are cheap <em>once you already hold a pointer to the right spot</em> — finding that spot is the linear-time part.</p>
+      <div class="cx-row"><span class="cx cx-1">push/pop at head O(1)</span><span class="cx cx-n">search O(n)</span><span class="cx cx-n">size O(n)</span></div>
+    </section>
+
+    <section class="card" id="sll-traversal">
+      <h2><span class="ico">↻</span> Traversal &amp; Length</h2>
+      <p>Walking the list means starting at <code>head</code> and repeatedly following <code>succ</code> until you fall off the end. Counting nodes (<code>size()</code>) uses the exact same loop with a counter.</p>
+      <div class="viz" data-viz="sll-traversal"></div>
+      <div class="codeblock" data-code="sll"></div>
+      <div class="cx-row"><span class="cx cx-n">Traversal O(n)</span><span class="cx cx-n">size O(n)</span></div>
+    </section>
+
+    <section class="card" id="sll-insert">
+      <h2><span class="ico">+</span> Insertion</h2>
+      <p>Insertion always splices a new node into the chain at a known position. There are two structurally distinct cases: inserting <em>before the first element</em> (where there is no predecessor and <code>head</code> itself must be reassigned) and inserting <em>after some node</em> (where we rewire the predecessor's <code>succ</code> pointer). Both run in <strong>constant time</strong> once the predecessor is in hand.</p>
+
+      <h3>Case 1 — Insert before head (pred = null)</h3>
+      <div class="viz" data-viz="sll-insert-head"></div>
+
+      <h3>Case 2 — Insert after a given node</h3>
+      <div class="viz" data-viz="sll-insert-mid"></div>
+
+      <div class="cx-row"><span class="cx cx-1">Splice O(1)</span><span class="cx cx-n">Find position O(n)</span></div>
+    </section>
+
+    <section class="card" id="sll-delete">
+      <h2><span class="ico">−</span> Deletion</h2>
+      <p>Deletion is unusual on an SLL: to remove a node we need its <em>predecessor</em>, but a singly-linked node knows only its successor. So unless we are deleting the head, we walk the list from the start until we find the node whose <code>succ</code> equals the target. There are four cases to handle.</p>
+
+      <h3>Case 1 — del is null</h3>
+      <div class="viz" data-viz="sll-delete-null"></div>
+
+      <h3>Case 2 — del is the head</h3>
+      <div class="viz" data-viz="sll-delete-head"></div>
+
+      <h3>Case 3 — del is in the middle</h3>
+      <div class="viz" data-viz="sll-delete-mid"></div>
+
+      <h3>Case 4 — del is the tail</h3>
+      <div class="viz" data-viz="sll-delete-tail"></div>
+
+      <div class="cx-row"><span class="cx cx-1">Delete head O(1)</span><span class="cx cx-n">Delete elsewhere O(n)</span></div>
+    </section>
+
+    <section class="card" id="sll-search">
+      <h2><span class="ico">⌕</span> Search &amp; Swap-First-Two</h2>
+      <p><strong>Search</strong> walks the list testing each element with <code>.equals()</code> and returns either the matching node or <code>null</code>. <strong>swapFirstTwo()</strong> is a classic in-place pointer-rewiring exercise — three references change and the list re-heads itself.</p>
+      <div class="viz" data-viz="sll-swap"></div>
+      <div class="cx-row"><span class="cx cx-n">search O(n)</span><span class="cx cx-1">swapFirstTwo O(1)</span></div>
+    </section>
+
+    <!-- ===================== DLL ===================== -->
+    <div class="topic-banner">2 · Doubly-Linked Lists</div>
+
+    <section class="card" id="dll-overview">
+      <h2><span class="ico">⇄</span> Overview</h2>
+      <p class="lead">A <strong>doubly-linked list (DLL)</strong> gives each node two pointers — <code>pred</code> (predecessor) and <code>succ</code> (successor) — and tracks both the <code>head</code> and the <code>tail</code>. The extra back-link makes you pay one more pointer per node, but it buys two huge wins: you can <em>delete a node in O(1) given only that node</em>, and you can traverse in either direction.</p>
+      <div class="cx-row"><span class="cx cx-1">delete(node) O(1)</span><span class="cx cx-1">insert O(1)</span><span class="cx cx-n">search O(n)</span></div>
+    </section>
+
+    <section class="card" id="dll-traversal">
+      <h2><span class="ico">↺</span> Traversal (last → first)</h2>
+      <p>Because each node carries a <code>pred</code> pointer, we can traverse from the tail back to the head without ever touching the forward chain.</p>
+      <div class="viz" data-viz="dll-traversal"></div>
+      <div class="codeblock" data-code="dll"></div>
+      <div class="cx-row"><span class="cx cx-n">printLastToFirst O(n)</span></div>
+    </section>
+
+    <section class="card" id="dll-insert">
+      <h2><span class="ico">+</span> Insertion (three cases)</h2>
+      <p>A DLL insertion always wires four pointers — the new node's two pointers, plus the predecessor's <code>succ</code> and the successor's <code>pred</code>. Edge cases happen when one of those neighbours is missing, in which case we have to update <code>head</code> or <code>tail</code> instead of a node pointer.</p>
+
+      <h3>Case 1 — Insert at head (pred = null)</h3>
+      <div class="viz" data-viz="dll-insert-head"></div>
+
+      <h3>Case 2 — Insert in the middle</h3>
+      <div class="viz" data-viz="dll-insert-mid"></div>
+
+      <h3>Case 3 — Insert at tail</h3>
+      <div class="viz" data-viz="dll-insert-tail"></div>
+
+      <div class="cx-row"><span class="cx cx-1">insert O(1)</span></div>
+    </section>
+
+    <section class="card" id="dll-delete">
+      <h2><span class="ico">−</span> Deletion (three cases)</h2>
+      <p>Deleting from a DLL is symmetric to inserting: each direction has its own special case for missing neighbours. The key advantage over an SLL is that we <em>never walk the list</em> — the back-pointer hands us the predecessor for free.</p>
+
+      <h3>Case 1 — Delete head</h3>
+      <div class="viz" data-viz="dll-delete-head"></div>
+
+      <h3>Case 2 — Delete middle</h3>
+      <div class="viz" data-viz="dll-delete-mid"></div>
+
+      <h3>Case 3 — Delete tail</h3>
+      <div class="viz" data-viz="dll-delete-tail"></div>
+
+      <div class="cx-row"><span class="cx cx-1">delete(node) O(1)</span></div>
+    </section>
+
+    <section class="card" id="sll-vs-dll">
+      <h2><span class="ico">⚖</span> SLL vs DLL — when to choose which</h2>
+      <p>SLLs are the right pick when you only ever push and pop on one end (stacks, simple queues with a tail pointer) and you want to save memory per node. DLLs are the right pick when you need cheap mid-list deletion, bidirectional iteration, or constant-time pop-from-tail. Java's <code>java.util.LinkedList</code> is a DLL for exactly these reasons.</p>
+      <div class="cheat-wrap">
+        <table class="cheat">
+          <thead><tr><th>Aspect</th><th>SLL</th><th>DLL</th></tr></thead>
+          <tbody>
+            <tr><td>Memory per node</td><td>1 reference (<code>succ</code>)</td><td>2 references (<code>pred</code>, <code>succ</code>)</td></tr>
+            <tr><td>Traverse forward</td><td>✓ O(n)</td><td>✓ O(n)</td></tr>
+            <tr><td>Traverse backward</td><td>✗ (impossible without reversing)</td><td>✓ O(n)</td></tr>
+            <tr><td>Delete given node</td><td>O(n) — must find predecessor</td><td>O(1)</td></tr>
+            <tr><td>Delete tail</td><td>O(n)</td><td>O(1)</td></tr>
+            <tr><td>Insert at head/tail</td><td>O(1) head, O(n) tail (without tail ptr)</td><td>O(1) at both ends</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== STACK ===================== -->
+    <div class="topic-banner">3 · Stacks</div>
+
+    <section class="card" id="stack-overview">
+      <h2><span class="ico">▤</span> Overview &amp; Applications</h2>
+      <p class="lead">A <strong>stack</strong> is a LIFO (Last-In, First-Out) container. The only allowed mutations are <code>push</code> (insert on top) and <code>pop</code> (remove from top); <code>peek</code> reads the top without removing it. Stacks appear everywhere in computing: function call frames, expression evaluation (RPN), undo histories, depth-first search, balanced-bracket checking, and backtracking.</p>
+      <p>We will implement the <code>Stack&lt;E&gt;</code> interface twice — once over a Java array, once over a singly-linked list — and the public behaviour is identical in both cases.</p>
+    </section>
+
+    <section class="card" id="stack-array">
+      <h2><span class="ico">[ ]</span> Array Implementation</h2>
+      <p>An array-backed stack stores elements in a fixed-capacity array and tracks the <code>top</code> index. Push writes at <code>++top</code>; pop returns <code>data[top--]</code>. Both are constant-time and cache-friendly, at the cost of a maximum capacity.</p>
+
+      <h3>push</h3>
+      <div class="viz" data-viz="stack-array-push"></div>
+
+      <h3>pop</h3>
+      <div class="viz" data-viz="stack-array-pop"></div>
+
+      <div class="codeblock" data-code="stack-iface"></div>
+      <div class="codeblock" data-code="array-stack"></div>
+      <div class="cx-row"><span class="cx cx-1">push O(1)</span><span class="cx cx-1">pop O(1)</span><span class="cx cx-1">peek O(1)</span></div>
+    </section>
+
+    <section class="card" id="stack-list">
+      <h2><span class="ico">⌶</span> Linked-List Implementation</h2>
+      <p>A linked-list stack treats the SLL's head as the top of the stack. <code>push</code> prepends a new node; <code>pop</code> removes the head. Unbounded in size — no capacity check needed — but each element costs one extra pointer of memory.</p>
+
+      <h3>push</h3>
+      <div class="viz" data-viz="stack-list-push"></div>
+
+      <h3>pop</h3>
+      <div class="viz" data-viz="stack-list-pop"></div>
+
+      <div class="codeblock" data-code="list-stack"></div>
+      <div class="cx-row"><span class="cx cx-1">push O(1)</span><span class="cx cx-1">pop O(1)</span><span class="cx cx-1">peek O(1)</span></div>
+    </section>
+
+    <section class="card" id="rpn">
+      <h2><span class="ico">∑</span> Reverse Polish Notation</h2>
+      <p>In <strong>postfix</strong> (RPN) notation, operators follow their operands: <code>3 4 +</code> means <code>3 + 4</code>. The evaluation algorithm is a textbook stack use case — scan tokens left-to-right: numbers are pushed; operators pop two operands, compute, and push the result. The final value left on the stack is the answer.</p>
+
+      <div class="rpn">
+        <input id="rpn-input" type="text" placeholder="e.g.  3 4 + 2 *" value="3 4 + 2 *">
+        <button id="rpn-eval">Evaluate</button>
+        <button id="rpn-reset" class="primary" style="background:var(--surface0);color:var(--text);border-color:var(--surface1)">↺ Reset</button>
+      </div>
+      <div class="viz" id="rpn-viz"></div>
+      <div class="rpn-output" id="rpn-output">Enter an RPN expression and press Evaluate.</div>
+      <p style="color:var(--overlay2);font-size:.85rem;margin-top:.6rem">Supported operators: <code>+</code> <code>-</code> <code>*</code> <code>/</code>. Tokens must be separated by whitespace. Integer division when both operands are integers.</p>
+    </section>
+
+    <!-- ===================== QUEUE ===================== -->
+    <div class="topic-banner">4 · Queues</div>
+
+    <section class="card" id="queue-overview">
+      <h2><span class="ico">↦</span> Overview &amp; Applications</h2>
+      <p class="lead">A <strong>queue</strong> is a FIFO (First-In, First-Out) container. Elements enter at the <em>rear</em> via <code>addLast</code> and leave at the <em>front</em> via <code>removeFirst</code>. Queues model real-world waiting lines and appear in computing wherever order-of-arrival matters: BFS traversal, request scheduling, print spoolers, message buffers between producers and consumers.</p>
+      <p>We implement the <code>Queue&lt;E&gt;</code> interface three ways: a naive array (showing why it's a bad idea), a proper cyclic array, and a linked list.</p>
+    </section>
+
+    <section class="card" id="queue-array-naive">
+      <h2><span class="ico">⚠</span> Naive Array Implementation</h2>
+      <p>The most obvious array queue keeps <code>data[0..size-1]</code> as the queue contents. <code>addLast</code> writes at <code>data[size++]</code> — cheap, O(1). But <code>removeFirst</code> must shift every remaining element left by one position so that index 0 is always the front, which is <strong>O(n) per dequeue</strong>. Across <code>n</code> operations this is O(n²) work — unacceptable for any real workload. The fix is the <em>cyclic array</em> below.</p>
+      <div class="viz" data-viz="queue-naive-remove"></div>
+      <div class="cx-row"><span class="cx cx-1">addLast O(1)</span><span class="cx cx-n">removeFirst O(n)</span></div>
+    </section>
+
+    <section class="card" id="queue-array-cyclic">
+      <h2><span class="ico">↻</span> Cyclic Array Implementation</h2>
+      <p>The cyclic-array queue keeps two indices, <code>front</code> and <code>rear</code>, and lets them <em>wrap around</em> the end of the underlying array using modular arithmetic: <code>rear = (rear + 1) % capacity</code>. Nothing is ever shifted; both ends are O(1). The array is treated as a ring buffer.</p>
+
+      <h3>addLast (with wrap-around)</h3>
+      <div class="viz" data-viz="queue-cyclic-add"></div>
+
+      <h3>removeFirst</h3>
+      <div class="viz" data-viz="queue-cyclic-remove"></div>
+
+      <div class="codeblock" data-code="queue-iface"></div>
+      <div class="codeblock" data-code="array-queue"></div>
+      <div class="cx-row"><span class="cx cx-1">addLast O(1)</span><span class="cx cx-1">removeFirst O(1)</span><span class="cx cx-1">getFirst O(1)</span></div>
+    </section>
+
+    <section class="card" id="queue-list">
+      <h2><span class="ico">⌶</span> Linked-List Implementation</h2>
+      <p>An SLL-based queue keeps both a <code>front</code> pointer (for O(1) dequeue) and a <code>rear</code> pointer (for O(1) enqueue without walking the list). Unbounded, and natural to reason about.</p>
+
+      <h3>addLast</h3>
+      <div class="viz" data-viz="queue-list-add"></div>
+
+      <h3>removeFirst</h3>
+      <div class="viz" data-viz="queue-list-remove"></div>
+
+      <div class="codeblock" data-code="list-queue"></div>
+      <div class="cx-row"><span class="cx cx-1">addLast O(1)</span><span class="cx cx-1">removeFirst O(1)</span></div>
+    </section>
+
+    <!-- ===================== CHEAT SHEET ===================== -->
+    <div class="topic-banner">5 · Complexity Cheat Sheet</div>
+
+    <section class="card" id="cheat">
+      <h2><span class="ico">⏱</span> Big-O at a glance</h2>
+      <p>Worst-case time complexity per operation across every implementation covered above. Color coding: <span class="cx cx-1">O(1)</span> <span class="cx cx-log">O(log n)</span> <span class="cx cx-n">O(n)</span> <span class="cx cx-n2">O(n²)</span>.</p>
+      <div class="cheat-wrap">
+        <table class="cheat">
+          <thead>
+            <tr>
+              <th>Operation</th>
+              <th>SLL</th><th>DLL</th>
+              <th>Array Stack</th><th>LL Stack</th>
+              <th>Cyclic Array Queue</th><th>LL Queue</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Insert at head / push / addFirst</td>
+                <td><span class="cx cx-1">O(1)</span></td><td><span class="cx cx-1">O(1)</span></td>
+                <td><span class="cx cx-1">O(1)</span></td><td><span class="cx cx-1">O(1)</span></td>
+                <td>—</td><td>—</td></tr>
+            <tr><td>Insert at tail / addLast</td>
+                <td><span class="cx cx-n">O(n)</span></td><td><span class="cx cx-1">O(1)</span></td>
+                <td>—</td><td>—</td>
+                <td><span class="cx cx-1">O(1)</span></td><td><span class="cx cx-1">O(1)</span></td></tr>
+            <tr><td>Delete head / pop / removeFirst</td>
+                <td><span class="cx cx-1">O(1)</span></td><td><span class="cx cx-1">O(1)</span></td>
+                <td><span class="cx cx-1">O(1)</span></td><td><span class="cx cx-1">O(1)</span></td>
+                <td><span class="cx cx-1">O(1)</span></td><td><span class="cx cx-1">O(1)</span></td></tr>
+            <tr><td>Delete arbitrary node</td>
+                <td><span class="cx cx-n">O(n)</span></td><td><span class="cx cx-1">O(1)</span></td>
+                <td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>Search by value</td>
+                <td><span class="cx cx-n">O(n)</span></td><td><span class="cx cx-n">O(n)</span></td>
+                <td><span class="cx cx-n">O(n)</span></td><td><span class="cx cx-n">O(n)</span></td>
+                <td><span class="cx cx-n">O(n)</span></td><td><span class="cx cx-n">O(n)</span></td></tr>
+            <tr><td>Peek / getFirst</td>
+                <td><span class="cx cx-1">O(1)</span></td><td><span class="cx cx-1">O(1)</span></td>
+                <td><span class="cx cx-1">O(1)</span></td><td><span class="cx cx-1">O(1)</span></td>
+                <td><span class="cx cx-1">O(1)</span></td><td><span class="cx cx-1">O(1)</span></td></tr>
+            <tr><td>isEmpty</td>
+                <td><span class="cx cx-1">O(1)</span></td><td><span class="cx cx-1">O(1)</span></td>
+                <td><span class="cx cx-1">O(1)</span></td><td><span class="cx cx-1">O(1)</span></td>
+                <td><span class="cx cx-1">O(1)</span></td><td><span class="cx cx-1">O(1)</span></td></tr>
+            <tr><td>size</td>
+                <td><span class="cx cx-n">O(n)</span></td><td><span class="cx cx-n">O(n)</span></td>
+                <td><span class="cx cx-1">O(1)</span>*</td><td><span class="cx cx-n">O(n)</span></td>
+                <td><span class="cx cx-1">O(1)</span></td><td><span class="cx cx-1">O(1)</span></td></tr>
+            <tr><td>clear</td>
+                <td><span class="cx cx-1">O(1)</span></td><td><span class="cx cx-1">O(1)</span></td>
+                <td><span class="cx cx-n">O(n)</span></td><td><span class="cx cx-1">O(1)</span></td>
+                <td><span class="cx cx-n">O(n)</span></td><td><span class="cx cx-1">O(1)</span></td></tr>
+            <tr><td>Naive array queue: removeFirst</td>
+                <td colspan="6"><span class="cx cx-n">O(n)</span> per call — <span class="cx cx-n2">O(n²)</span> across n dequeues. Avoid; use the cyclic version.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--overlay2);font-size:.82rem;margin-top:.6rem">* The implementations on this page count <code>size()</code> by walking the list for SLL/DLL/ListStack. If a separate size counter is maintained, those drop to O(1).</p>
+    </section>
+
+  </main>
+</div>
+
+<button id="to-top" aria-label="Back to top">↑</button>
+
+<footer>
+  <div class="ftr-1">CyberDSA — Built for DSA students at FCAI</div>
+  <div>Khaled Sokkar · Teaching Assistant &amp; Offensive Security Engineer</div>
+  <div style="margin-top:.4rem">© <span id="year"></span> · All Java implementations on this page are free to copy &amp; use for learning.</div>
+</footer>
+
+<script>
+/* ============================================================
+   LINKEDVAULT — interactive engine
+   ============================================================ */
+
+/* ---------- Java source ---------- */
+const SOURCES = {
+'sll':
+`public class SLL<E> {
+    private static class SLLNode<E> {
+        E element;
+        SLLNode<E> succ;
+        SLLNode(E element, SLLNode<E> succ) {
+            this.element = element;
+            this.succ = succ;
+        }
+    }
+
+    private SLLNode<E> head;
+
+    public void printFirstToLast() {
+        SLLNode<E> p = head;
+        while (p != null) {
+            System.out.println(p.element);
+            p = p.succ;
+        }
+    }
+
+    public int size() {
+        int n = 0;
+        SLLNode<E> p = head;
+        while (p != null) {
+            n++;
+            p = p.succ;
+        }
+        return n;
+    }
+
+    public SLLNode<E> search(E target) {
+        SLLNode<E> p = head;
+        while (p != null && !p.element.equals(target)) {
+            p = p.succ;
+        }
+        return p;
+    }
+
+    public void insert(E elem, SLLNode<E> pred) {
+        if (pred == null) {
+            head = new SLLNode<>(elem, head);
+        } else {
+            pred.succ = new SLLNode<>(elem, pred.succ);
+        }
+    }
+
+    public void delete(SLLNode<E> del) {
+        if (del == null || head == null) return;
+        if (del == head) {
+            head = head.succ;
+            return;
+        }
+        SLLNode<E> p = head;
+        while (p.succ != null && p.succ != del) {
+            p = p.succ;
+        }
+        if (p.succ == del) {
+            p.succ = del.succ;
+        }
+    }
+
+    public void swapFirstTwo() {
+        if (head == null || head.succ == null) return;
+        SLLNode<E> a = head;
+        SLLNode<E> b = head.succ;
+        a.succ = b.succ;
+        b.succ = a;
+        head = b;
+    }
+
+    public void deleteSecond() {
+        if (head == null || head.succ == null) return;
+        head.succ = head.succ.succ;
+    }
+}`,
+
+'dll':
+`public class DLL<E> {
+    private static class DLLNode<E> {
+        E element;
+        DLLNode<E> pred, succ;
+        DLLNode(E element, DLLNode<E> pred, DLLNode<E> succ) {
+            this.element = element;
+            this.pred = pred;
+            this.succ = succ;
+        }
+    }
+
+    private DLLNode<E> head, tail;
+
+    public void printLastToFirst() {
+        DLLNode<E> p = tail;
+        while (p != null) {
+            System.out.println(p.element);
+            p = p.pred;
+        }
+    }
+
+    public void insert(E elem, DLLNode<E> pred) {
+        DLLNode<E> succ = (pred == null) ? head : pred.succ;
+        DLLNode<E> node = new DLLNode<>(elem, pred, succ);
+        if (pred == null) head = node;
+        else pred.succ = node;
+        if (succ == null) tail = node;
+        else succ.pred = node;
+    }
+
+    public void delete(DLLNode<E> del) {
+        if (del == null) return;
+        if (del.pred == null) head = del.succ;
+        else del.pred.succ = del.succ;
+        if (del.succ == null) tail = del.pred;
+        else del.succ.pred = del.pred;
+    }
+
+    public void deleteLast() {
+        if (tail == null) return;
+        delete(tail);
+    }
+}`,
+
+'stack-iface':
+`public interface Stack<E> {
+    boolean isEmpty();
+    E peek();
+    void clear();
+    void push(E element);
+    E pop();
+}`,
+
+'array-stack':
+`public class ArrayStack<E> implements Stack<E> {
+    private E[] data;
+    private int top;
+
+    @SuppressWarnings("unchecked")
+    public ArrayStack(int capacity) {
+        data = (E[]) new Object[capacity];
+        top = -1;
+    }
+
+    public boolean isEmpty() {
+        return top == -1;
+    }
+
+    public E peek() {
+        return isEmpty() ? null : data[top];
+    }
+
+    public void clear() {
+        for (int i = 0; i <= top; i++) data[i] = null;
+        top = -1;
+    }
+
+    public void push(E element) {
+        if (top == data.length - 1) throw new RuntimeException("Stack full");
+        data[++top] = element;
+    }
+
+    public E pop() {
+        if (isEmpty()) return null;
+        E v = data[top];
+        data[top--] = null;
+        return v;
+    }
+}`,
+
+'list-stack':
+`public class ListStack<E> implements Stack<E> {
+    private static class Node<E> {
+        E element;
+        Node<E> succ;
+        Node(E e, Node<E> s) {
+            element = e;
+            succ = s;
+        }
+    }
+
+    private Node<E> top;
+
+    public boolean isEmpty() {
+        return top == null;
+    }
+
+    public E peek() {
+        return isEmpty() ? null : top.element;
+    }
+
+    public void clear() {
+        top = null;
+    }
+
+    public void push(E element) {
+        top = new Node<>(element, top);
+    }
+
+    public E pop() {
+        if (isEmpty()) return null;
+        E v = top.element;
+        top = top.succ;
+        return v;
+    }
+}`,
+
+'queue-iface':
+`public interface Queue<E> {
+    boolean isEmpty();
+    int size();
+    E getFirst();
+    void clear();
+    void addLast(E element);
+    E removeFirst();
+}`,
+
+'array-queue':
+`public class ArrayQueue<E> implements Queue<E> {
+    private E[] data;
+    private int front, rear, size;
+
+    @SuppressWarnings("unchecked")
+    public ArrayQueue(int capacity) {
+        data = (E[]) new Object[capacity];
+        front = 0;
+        rear = -1;
+        size = 0;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    public int size() {
+        return size;
+    }
+
+    public E getFirst() {
+        return isEmpty() ? null : data[front];
+    }
+
+    public void clear() {
+        for (int i = 0; i < data.length; i++) data[i] = null;
+        front = 0;
+        rear = -1;
+        size = 0;
+    }
+
+    public void addLast(E element) {
+        if (size == data.length) throw new RuntimeException("Queue full");
+        rear = (rear + 1) % data.length;
+        data[rear] = element;
+        size++;
+    }
+
+    public E removeFirst() {
+        if (isEmpty()) return null;
+        E v = data[front];
+        data[front] = null;
+        front = (front + 1) % data.length;
+        size--;
+        return v;
+    }
+}`,
+
+'list-queue':
+`public class ListQueue<E> implements Queue<E> {
+    private static class Node<E> {
+        E element;
+        Node<E> succ;
+        Node(E e, Node<E> s) {
+            element = e;
+            succ = s;
+        }
+    }
+
+    private Node<E> front, rear;
+    private int size;
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    public int size() {
+        return size;
+    }
+
+    public E getFirst() {
+        return isEmpty() ? null : front.element;
+    }
+
+    public void clear() {
+        front = null;
+        rear = null;
+        size = 0;
+    }
+
+    public void addLast(E element) {
+        Node<E> n = new Node<>(element, null);
+        if (isEmpty()) front = n;
+        else rear.succ = n;
+        rear = n;
+        size++;
+    }
+
+    public E removeFirst() {
+        if (isEmpty()) return null;
+        E v = front.element;
+        front = front.succ;
+        if (front == null) rear = null;
+        size--;
+        return v;
+    }
+}`
+};
+
+const FILENAMES = {
+  'sll': 'SLL.java',
+  'dll': 'DLL.java',
+  'stack-iface': 'Stack.java',
+  'array-stack': 'ArrayStack.java',
+  'list-stack': 'ListStack.java',
+  'queue-iface': 'Queue.java',
+  'array-queue': 'ArrayQueue.java',
+  'list-queue': 'ListQueue.java'
+};
+
+/* ---------- Code-block rendering ---------- */
+function renderCodeBlock(host, codeId){
+  const src = SOURCES[codeId];
+  const filename = FILENAMES[codeId] || codeId+'.java';
+  const lines = src.split('\n');
+
+  host.classList.add('codeblock');
+  host.innerHTML = `
+    <div class="code-header">
+      <span class="filename">${filename}</span>
+      <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-body">
+      <div class="line-numbers"></div>
+      <pre><code class="language-java"></code></pre>
+    </div>`;
+
+  const gut = host.querySelector('.line-numbers');
+  for (let i=1; i<=lines.length; i++){
+    const d = document.createElement('div');
+    d.textContent = i;
+    gut.appendChild(d);
+  }
+
+  const codeEl = host.querySelector('code');
+  // Highlight per-line so we can wrap each safely
+  codeEl.innerHTML = lines.map((line, idx) => {
+    const hl = window.hljs ? hljs.highlight(line.length ? line : ' ', {language:'java'}).value : escapeHTML(line);
+    return `<span class="code-line" data-line="${idx+1}">${hl}</span>`;
+  }).join('\n');
+
+  host.dataset.codeId = codeId;
+
+  const copyBtn = host.querySelector('.copy-btn');
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(src).then(() => {
+      copyBtn.textContent = '✓ Copied!';
+      copyBtn.classList.add('ok');
+      setTimeout(() => { copyBtn.textContent = 'Copy'; copyBtn.classList.remove('ok'); }, 2000);
+    }).catch(() => {
+      copyBtn.textContent = 'Copy failed';
+      setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
+    });
+  });
+}
+
+function escapeHTML(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function setActiveLines(codeId, lines){
+  document.querySelectorAll(`.codeblock[data-code-id="${codeId}"] .code-line.active`).forEach(el => el.classList.remove('active'));
+  if (!lines || !lines.length) return;
+  document.querySelectorAll(`.codeblock[data-code-id="${codeId}"]`).forEach(block => {
+    lines.forEach(n => {
+      const el = block.querySelector(`.code-line[data-line="${n}"]`);
+      if (el) el.classList.add('active');
+    });
+  });
+}
+
+/* ---------- Ensure shared code blocks exist (one per page is fine since active-line uses code-id) ---------- */
+function ensureSharedCodeBlocks(){
+  // For sections that don't already declare a codeblock, the matching codeId block lives in the page somewhere.
+  // We render every codeblock found in HTML using its data-code attribute.
+  document.querySelectorAll('.codeblock[data-code]').forEach(host => {
+    renderCodeBlock(host, host.dataset.code);
+  });
+}
+
+/* ============================================================
+   VISUALIZER ENGINE
+   ============================================================ */
+
+const NODE_W = 78, NODE_H = 50, NODE_GAP = 60;
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/* Build defs for arrowheads, one per color */
+function vizDefs(){
+  return `<defs>
+    <marker id="ah-default" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9399b2"/></marker>
+    <marker id="ah-mauve" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#cba6f7"/></marker>
+    <marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#89b4fa"/></marker>
+    <marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a6e3a1"/></marker>
+    <marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f38ba8"/></marker>
+  </defs>`;
+}
+
+function nodeFill(state){
+  switch(state){
+    case 'new':    return {fill:'rgba(166,227,161,.18)', stroke:'#a6e3a1'};
+    case 'active': return {fill:'rgba(137,180,250,.18)', stroke:'#89b4fa'};
+    case 'target': return {fill:'rgba(245,194,231,.18)', stroke:'#f5c2e7'};
+    case 'removed':return {fill:'rgba(243,139,168,.12)', stroke:'#f38ba8'};
+    default:       return {fill:'#313244', stroke:'#585b70'};
+  }
+}
+
+function nullSym(x, y){
+  return `<text x="${x}" y="${y}" fill="#9399b2" font-family="JetBrains Mono" font-size="20" text-anchor="middle" dominant-baseline="middle">∅</text>`;
+}
+
+/* Render an SLL/DLL row. nodes: [{id,value,state}], ptrs:{name:id|'null'}, includeBack:boolean, extraEdges:[{from,to,kind}] */
+function renderLinkedRow(nodes, ptrs, opts={}){
+  const {includeBack=false, vertical=false, edges:edgeOverride=null} = opts;
+  const padX = 50;
+  const labelRowH = 50;
+  const baseY = labelRowH + 40;
+  const stride = NODE_W + NODE_GAP;
+
+  let posOf = {};
+  let xs = [];
+  nodes.forEach((n,i) => {
+    const x = padX + i*stride;
+    posOf[n.id] = {x, y: baseY};
+    xs.push(x);
+  });
+
+  const width = padX + nodes.length*stride + 60;
+  const height = baseY + NODE_H + 50;
+
+  let svg = '';
+
+  /* Edges */
+  const drawnEdges = [];
+  if (edgeOverride){
+    edgeOverride.forEach(e => drawnEdges.push(e));
+  } else {
+    for (let i=0; i<nodes.length-1; i++){
+      drawnEdges.push({from: nodes[i].id, to: nodes[i+1].id, kind:'next', color:'default'});
+      if (includeBack) drawnEdges.push({from: nodes[i+1].id, to: nodes[i].id, kind:'prev', color:'default'});
+    }
+    // last next -> null
+    if (nodes.length){
+      const last = nodes[nodes.length-1];
+      drawnEdges.push({from:last.id, to:'__null_tail', kind:'next', color:'default'});
+      if (includeBack){
+        const first = nodes[0];
+        drawnEdges.push({from:'__null_head', to:first.id, kind:'prev', color:'default', reverseLabel:true});
+      }
+    }
+  }
+
+  drawnEdges.forEach(e => {
+    const a = posOf[e.from];
+    const b = posOf[e.to];
+    const color = e.color || 'default';
+    const markerEnd = `url(#ah-${color})`;
+    const strokeColor = {default:'#9399b2', mauve:'#cba6f7', blue:'#89b4fa', green:'#a6e3a1', red:'#f38ba8'}[color];
+    const dash = e.dashed ? 'stroke-dasharray="5 4"' : '';
+
+    if (e.kind === 'next'){
+      if (e.from === '__null_head'){
+        const bx = b.x, by = b.y + NODE_H/2 + 8;
+        svg += nullSym(bx - 20, by);
+        svg += `<line x1="${bx-10}" y1="${by}" x2="${bx-2}" y2="${by}" stroke="${strokeColor}" stroke-width="2" marker-end="${markerEnd}" ${dash}/>`;
+      } else if (e.to === '__null_tail'){
+        const ax = a.x + NODE_W, ay = a.y + NODE_H/2 - 4;
+        svg += `<line x1="${ax}" y1="${ay}" x2="${ax+NODE_GAP-10}" y2="${ay}" stroke="${strokeColor}" stroke-width="2" marker-end="${markerEnd}" ${dash}/>`;
+        svg += nullSym(ax + NODE_GAP + 8, ay);
+      } else {
+        const y = a.y + NODE_H/2 - 6;
+        svg += `<line x1="${a.x+NODE_W}" y1="${y}" x2="${b.x-3}" y2="${y}" stroke="${strokeColor}" stroke-width="2" marker-end="${markerEnd}" ${dash}/>`;
+      }
+    } else if (e.kind === 'prev'){
+      if (e.from === '__null_head'){
+        // shouldn't happen for prev
+      } else if (e.to === '__null_head'){
+        const ax = a.x, ay = a.y + NODE_H/2 + 6;
+        svg += `<line x1="${ax}" y1="${ay}" x2="${ax - NODE_GAP+10}" y2="${ay}" stroke="${strokeColor}" stroke-width="2" marker-end="${markerEnd}" ${dash}/>`;
+        svg += nullSym(ax - NODE_GAP - 6, ay);
+      } else {
+        const y = a.y + NODE_H/2 + 8;
+        svg += `<line x1="${a.x-2}" y1="${y}" x2="${b.x+NODE_W+3}" y2="${y}" stroke="${strokeColor}" stroke-width="2" marker-end="${markerEnd}" ${dash}/>`;
+      }
+    }
+  });
+
+  /* Nodes */
+  nodes.forEach((n) => {
+    const p = posOf[n.id];
+    const c = nodeFill(n.state);
+    svg += `<rect x="${p.x}" y="${p.y}" width="${NODE_W}" height="${NODE_H}" rx="8" ry="8" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/>`;
+    svg += `<text x="${p.x+NODE_W/2}" y="${p.y+NODE_H/2}" fill="#cdd6f4" font-family="JetBrains Mono" font-weight="600" font-size="14" text-anchor="middle" dominant-baseline="middle">${escapeHTML(String(n.value))}</text>`;
+  });
+
+  /* Pointer labels above */
+  const ptrColors = {head:'#cba6f7', tail:'#cba6f7', p:'#89b4fa', pred:'#89dceb', del:'#f38ba8', a:'#f9e2af', b:'#f5c2e7', node:'#a6e3a1', succ:'#94e2d5', front:'#cba6f7', rear:'#fab387'};
+  const groups = {};
+  for (const [name, id] of Object.entries(ptrs||{})){
+    if (!id || id === 'null') continue;
+    if (!posOf[id]) continue;
+    (groups[id] = groups[id] || []).push(name);
+  }
+  for (const id in groups){
+    const p = posOf[id];
+    const names = groups[id];
+    names.forEach((name, idx) => {
+      const y = labelRowH - idx*16;
+      const color = ptrColors[name] || '#cba6f7';
+      const tx = p.x + NODE_W/2;
+      svg += `<rect x="${tx-22}" y="${y-12}" width="44" height="18" rx="9" fill="rgba(17,17,27,.85)" stroke="${color}" stroke-width="1"/>`;
+      svg += `<text x="${tx}" y="${y-1}" fill="${color}" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" dominant-baseline="middle">${name}</text>`;
+      svg += `<line x1="${tx}" y1="${y+7}" x2="${tx}" y2="${p.y-2}" stroke="${color}" stroke-width="1" stroke-dasharray="2 2"/>`;
+    });
+  }
+
+  /* Null pointers shown */
+  const nullPtrs = [];
+  for (const [name, id] of Object.entries(ptrs||{})){
+    if (id === 'null'){
+      nullPtrs.push(name);
+    }
+  }
+  if (nullPtrs.length){
+    const x = width - 50;
+    nullPtrs.forEach((name, i) => {
+      const y = labelRowH - i*16;
+      const color = ptrColors[name] || '#9399b2';
+      svg += `<rect x="${x-22}" y="${y-12}" width="44" height="18" rx="9" fill="rgba(17,17,27,.85)" stroke="${color}" stroke-width="1"/>`;
+      svg += `<text x="${x}" y="${y-1}" fill="${color}" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" dominant-baseline="middle">${name}</text>`;
+      svg += `<text x="${x}" y="${y+18}" fill="#9399b2" font-family="JetBrains Mono" font-size="14" text-anchor="middle">→ ∅</text>`;
+    });
+  }
+
+  return `<svg xmlns="${SVG_NS}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${vizDefs()}${svg}</svg>`;
+}
+
+/* Stack as vertical column with top at top */
+function renderStackArray(state){
+  const {slots, top, capacity} = state;
+  const cellH = 38, cellW = 100;
+  const padX = 80, padY = 30;
+  const totalH = capacity*cellH + 80;
+  const width = padX + cellW + 130;
+
+  let svg = '';
+  for (let i=capacity-1; i>=0; i--){
+    const y = padY + (capacity-1-i)*cellH;
+    const slot = slots[i];
+    const c = nodeFill(slot?.state || 'plain');
+    const fill = slot?.value !== undefined ? c.fill : 'rgba(49,50,68,.4)';
+    const stroke = slot?.value !== undefined ? c.stroke : '#45475a';
+    svg += `<rect x="${padX}" y="${y}" width="${cellW}" height="${cellH-4}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+    svg += `<text x="${padX+cellW/2}" y="${y+(cellH-4)/2}" fill="#cdd6f4" font-family="JetBrains Mono" font-weight="600" font-size="13" text-anchor="middle" dominant-baseline="middle">${slot?.value !== undefined ? escapeHTML(String(slot.value)) : ''}</text>`;
+    svg += `<text x="${padX-15}" y="${y+(cellH-4)/2}" fill="#6c7086" font-family="JetBrains Mono" font-size="11" text-anchor="end" dominant-baseline="middle">[${i}]</text>`;
+  }
+  if (top >= 0 && top < capacity){
+    const ty = padY + (capacity-1-top)*cellH + (cellH-4)/2;
+    svg += `<line x1="${padX+cellW+10}" y1="${ty}" x2="${padX+cellW+50}" y2="${ty}" stroke="#cba6f7" stroke-width="2" marker-start="url(#ah-mauve)"/>`;
+    svg += `<text x="${padX+cellW+55}" y="${ty-2}" fill="#cba6f7" font-family="JetBrains Mono" font-size="12" font-weight="700">top = ${top}</text>`;
+  } else {
+    svg += `<text x="${padX+cellW+15}" y="${totalH-30}" fill="#cba6f7" font-family="JetBrains Mono" font-size="12" font-weight="700">top = ${top}</text>`;
+  }
+  return `<svg xmlns="${SVG_NS}" viewBox="0 0 ${width} ${totalH}" width="${width}" height="${totalH}">${vizDefs()}${svg}</svg>`;
+}
+
+function renderStackList(state){
+  const {nodes, topId} = state;
+  if (!nodes.length){
+    return `<svg xmlns="${SVG_NS}" viewBox="0 0 300 100" width="300" height="100">${vizDefs()}<text x="150" y="50" fill="#9399b2" font-family="JetBrains Mono" font-size="14" text-anchor="middle">top → ∅ (empty)</text></svg>`;
+  }
+  const cellW = 90, cellH = 42, gap = 22;
+  const padX = 90, padY = 28;
+  const totalH = padY + nodes.length*(cellH+gap) + 40;
+  const width = padX + cellW + 150;
+  let svg = '';
+  nodes.forEach((n, i) => {
+    const y = padY + i*(cellH+gap);
+    const c = nodeFill(n.state);
+    svg += `<rect x="${padX}" y="${y}" width="${cellW}" height="${cellH}" rx="8" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/>`;
+    svg += `<text x="${padX+cellW/2}" y="${y+cellH/2}" fill="#cdd6f4" font-family="JetBrains Mono" font-weight="600" font-size="13" text-anchor="middle" dominant-baseline="middle">${escapeHTML(String(n.value))}</text>`;
+    if (i < nodes.length-1){
+      svg += `<line x1="${padX+cellW/2}" y1="${y+cellH}" x2="${padX+cellW/2}" y2="${y+cellH+gap-3}" stroke="#9399b2" stroke-width="2" marker-end="url(#ah-default)"/>`;
+    } else {
+      svg += `<line x1="${padX+cellW/2}" y1="${y+cellH}" x2="${padX+cellW/2}" y2="${y+cellH+gap-3}" stroke="#9399b2" stroke-width="2" marker-end="url(#ah-default)"/>`;
+      svg += nullSym(padX+cellW/2, y+cellH+gap+8);
+    }
+  });
+  // top pointer
+  const topIdx = nodes.findIndex(n => n.id === topId);
+  if (topIdx >= 0){
+    const y = padY + topIdx*(cellH+gap) + cellH/2;
+    svg += `<line x1="${padX-50}" y1="${y}" x2="${padX-3}" y2="${y}" stroke="#cba6f7" stroke-width="2" marker-end="url(#ah-mauve)"/>`;
+    svg += `<text x="${padX-55}" y="${y-2}" fill="#cba6f7" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="end">top</text>`;
+  }
+  return `<svg xmlns="${SVG_NS}" viewBox="0 0 ${width} ${totalH}" width="${width}" height="${totalH}">${vizDefs()}${svg}</svg>`;
+}
+
+function renderQueueArray(state){
+  const {slots, front, rear, size, capacity} = state;
+  const cellW = 62, cellH = 50;
+  const padX = 50, padY = 50;
+  const width = padX + capacity*cellW + 60;
+  const height = padY + cellH + 80;
+  let svg = '';
+  for (let i=0; i<capacity; i++){
+    const x = padX + i*cellW;
+    const slot = slots[i];
+    const c = nodeFill(slot?.state || 'plain');
+    const fill = slot?.value !== undefined && slot?.value !== null ? c.fill : 'rgba(49,50,68,.4)';
+    const stroke = slot?.value !== undefined && slot?.value !== null ? c.stroke : '#45475a';
+    svg += `<rect x="${x}" y="${padY}" width="${cellW-4}" height="${cellH}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+    if (slot?.value !== undefined && slot?.value !== null){
+      svg += `<text x="${x+(cellW-4)/2}" y="${padY+cellH/2}" fill="#cdd6f4" font-family="JetBrains Mono" font-weight="600" font-size="13" text-anchor="middle" dominant-baseline="middle">${escapeHTML(String(slot.value))}</text>`;
+    }
+    svg += `<text x="${x+(cellW-4)/2}" y="${padY+cellH+16}" fill="#6c7086" font-family="JetBrains Mono" font-size="11" text-anchor="middle">[${i}]</text>`;
+  }
+  // front pointer
+  if (front >= 0 && front < capacity && size > 0){
+    const fx = padX + front*cellW + (cellW-4)/2;
+    svg += `<line x1="${fx}" y1="${padY-22}" x2="${fx}" y2="${padY-3}" stroke="#cba6f7" stroke-width="2" marker-end="url(#ah-mauve)"/>`;
+    svg += `<text x="${fx}" y="${padY-28}" fill="#cba6f7" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">front=${front}</text>`;
+  }
+  if (rear >= 0 && rear < capacity && size > 0){
+    const rx = padX + rear*cellW + (cellW-4)/2;
+    svg += `<line x1="${rx}" y1="${padY+cellH+30}" x2="${rx}" y2="${padY+cellH+5}" stroke="#fab387" stroke-width="2" marker-end="url(#ah-default)"/>`;
+    // re-use a peach arrowhead via default isn't right; just use stroke color
+    svg += `<text x="${rx}" y="${padY+cellH+44}" fill="#fab387" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">rear=${rear}</text>`;
+  }
+  svg += `<text x="${width-15}" y="${padY+cellH/2}" fill="#bac2de" font-family="JetBrains Mono" font-size="11" text-anchor="end">size=${size}</text>`;
+  return `<svg xmlns="${SVG_NS}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${vizDefs()}${svg}</svg>`;
+}
+
+function renderQueueList(state){
+  const {nodes, frontId, rearId} = state;
+  if (!nodes.length){
+    return `<svg xmlns="${SVG_NS}" viewBox="0 0 300 80" width="300" height="80">${vizDefs()}<text x="150" y="40" fill="#9399b2" font-family="JetBrains Mono" font-size="14" text-anchor="middle">front → ∅, rear → ∅ (empty)</text></svg>`;
+  }
+  const ptrs = {};
+  if (frontId) ptrs.front = frontId;
+  if (rearId) ptrs.rear = rearId;
+  return renderLinkedRow(nodes, ptrs, {includeBack:false});
+}
+
+/* ---------- Frame builders ---------- */
+function makeSLLNodes(arr, opts={}){
+  return arr.map((v,i)=>({id:opts.idPrefix?opts.idPrefix+i:'n'+i, value:v, state: (opts.states && opts.states[i]) || 'normal'}));
+}
+
+function dimNodes(nodes, dimSet){
+  return nodes.map(n => dimSet.has(n.id) ? {...n, state:'removed'} : n);
+}
+
+/* ---------- Frame definitions ---------- */
+const VIS = {};
+
+/* ============ SLL TRAVERSAL ============ */
+VIS['sll-traversal'] = {
+  codeId: 'sll',
+  build(){
+    const vals = [5, 12, 7, 9];
+    const ids = vals.map((_,i)=>'n'+i);
+    const frames = [];
+    frames.push({
+      text: 'Start: <span class="kbd">p = head</span>. We position p on the first node before the loop.',
+      lines: [14],
+      render: () => renderLinkedRow(
+        vals.map((v,i)=>({id:ids[i], value:v, state: i===0?'active':'normal'})),
+        {head: ids[0], p: ids[0]}
+      )
+    });
+    for (let i=0; i<vals.length; i++){
+      frames.push({
+        text: `Iteration ${i+1}: <span class="kbd">p != null</span>, print <span class="kbd">p.element = ${vals[i]}</span>.`,
+        lines: [15, 16],
+        render: () => renderLinkedRow(
+          vals.map((v,k)=>({id:ids[k], value:v, state: k===i?'active':'normal'})),
+          {head: ids[0], p: ids[i]}
+        )
+      });
+      frames.push({
+        text: `Advance <span class="kbd">p = p.succ</span> ${i<vals.length-1?'to the next node':'— which is null'}.`,
+        lines: [17],
+        render: () => renderLinkedRow(
+          vals.map((v,k)=>({id:ids[k], value:v, state: k===i+1?'active':'normal'})),
+          {head: ids[0], p: i<vals.length-1 ? ids[i+1] : 'null'}
+        )
+      });
+    }
+    frames.push({
+      text: 'Loop exits because <span class="kbd">p == null</span>. Traversal complete.',
+      lines: [15, 19],
+      render: () => renderLinkedRow(
+        vals.map((v,k)=>({id:ids[k], value:v, state:'normal'})),
+        {head: ids[0], p: 'null'}
+      )
+    });
+    return frames;
+  }
+};
+
+/* ============ SLL INSERT BEFORE HEAD ============ */
+VIS['sll-insert-head'] = {
+  codeId: 'sll',
+  build(){
+    const vals = [10, 20, 30];
+    const ids = ['a','b','c'];
+    const newId = 'x';
+    return [
+      {
+        text: 'Initial: list has 3 nodes. We call <span class="kbd">insert(99, null)</span> — pred is null.',
+        lines: [39],
+        render: () => renderLinkedRow(
+          vals.map((v,i)=>({id:ids[i], value:v, state:'normal'})),
+          {head: ids[0], pred: 'null'}
+        )
+      },
+      {
+        text: '<span class="kbd">pred == null</span> branch fires. Create a new node whose <span class="kbd">succ</span> points to the current head.',
+        lines: [40, 41],
+        render: () => renderLinkedRow(
+          [{id:newId, value:99, state:'new'}, ...vals.map((v,i)=>({id:ids[i], value:v, state:'normal'}))],
+          {head: ids[0]}
+        )
+      },
+      {
+        text: 'Reassign <span class="kbd">head</span> to the new node. The list now begins with 99.',
+        lines: [41],
+        render: () => renderLinkedRow(
+          [{id:newId, value:99, state:'new'}, ...vals.map((v,i)=>({id:ids[i], value:v, state:'normal'}))],
+          {head: newId}
+        )
+      }
+    ];
+  }
+};
+
+/* ============ SLL INSERT AFTER NODE ============ */
+VIS['sll-insert-mid'] = {
+  codeId: 'sll',
+  build(){
+    const vals = [10, 20, 30];
+    const ids = ['a','b','c'];
+    return [
+      {
+        text: 'We call <span class="kbd">insert(99, b)</span> — insert after the node b (value 20).',
+        lines: [39],
+        render: () => renderLinkedRow(
+          vals.map((v,i)=>({id:ids[i], value:v, state: i===1?'target':'normal'})),
+          {head: ids[0], pred: ids[1]}
+        )
+      },
+      {
+        text: '<span class="kbd">pred != null</span>, take the else branch. Build a new node whose <span class="kbd">succ</span> = <span class="kbd">pred.succ</span> (i.e. c).',
+        lines: [42, 43],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'target'},{id:'x',value:99,state:'new'},{id:'c',value:30,state:'normal'}],
+          {head:'a', pred:'b'},
+          {edges: [
+            {from:'a',to:'b',kind:'next',color:'default'},
+            {from:'b',to:'c',kind:'next',color:'red',dashed:true},
+            {from:'x',to:'c',kind:'next',color:'green'},
+            {from:'c',to:'__null_tail',kind:'next',color:'default'}
+          ]}
+        )
+      },
+      {
+        text: 'Then set <span class="kbd">pred.succ</span> = the new node. The splice is complete.',
+        lines: [43],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'normal'},{id:'x',value:99,state:'new'},{id:'c',value:30,state:'normal'}],
+          {head:'a'}
+        )
+      }
+    ];
+  }
+};
+
+/* ============ SLL DELETE NULL ============ */
+VIS['sll-delete-null'] = {
+  codeId: 'sll',
+  build(){
+    const vals = [10, 20, 30];
+    return [
+      {
+        text: 'Called with <span class="kbd">delete(null)</span>. The guard at the top of the method returns immediately.',
+        lines: [47, 48],
+        render: () => renderLinkedRow(
+          vals.map((v,i)=>({id:'n'+i, value:v, state:'normal'})),
+          {head:'n0', del:'null'}
+        )
+      },
+      {
+        text: 'No structural change. <span class="kbd">return;</span>',
+        lines: [48],
+        render: () => renderLinkedRow(
+          vals.map((v,i)=>({id:'n'+i, value:v, state:'normal'})),
+          {head:'n0'}
+        )
+      }
+    ];
+  }
+};
+
+/* ============ SLL DELETE HEAD ============ */
+VIS['sll-delete-head'] = {
+  codeId: 'sll',
+  build(){
+    const vals = [10, 20, 30];
+    return [
+      {
+        text: 'We call <span class="kbd">delete(head)</span>. <span class="kbd">del == head</span> matches.',
+        lines: [49],
+        render: () => renderLinkedRow(
+          vals.map((v,i)=>({id:'n'+i, value:v, state: i===0?'target':'normal'})),
+          {head:'n0', del:'n0'}
+        )
+      },
+      {
+        text: 'Set <span class="kbd">head = head.succ</span> — head now points to node 20.',
+        lines: [50, 51],
+        render: () => renderLinkedRow(
+          [{id:'n0',value:10,state:'removed'},{id:'n1',value:20,state:'normal'},{id:'n2',value:30,state:'normal'}],
+          {head:'n1'}
+        )
+      },
+      {
+        text: 'The detached node (10) is unreachable from <span class="kbd">head</span> — GC will reclaim it.',
+        lines: [51],
+        render: () => renderLinkedRow(
+          [{id:'n1',value:20,state:'normal'},{id:'n2',value:30,state:'normal'}],
+          {head:'n1'}
+        )
+      }
+    ];
+  }
+};
+
+/* ============ SLL DELETE MID ============ */
+VIS['sll-delete-mid'] = {
+  codeId: 'sll',
+  build(){
+    const vals = [10, 20, 30, 40];
+    return [
+      {
+        text: 'Call <span class="kbd">delete(n2)</span> where n2 has value 30. del is not the head, so we walk the list.',
+        lines: [53],
+        render: () => renderLinkedRow(
+          vals.map((v,i)=>({id:'n'+i, value:v, state: i===2?'target':'normal'})),
+          {head:'n0', del:'n2', p:'n0'}
+        )
+      },
+      {
+        text: '<span class="kbd">p.succ != del</span>, so advance <span class="kbd">p = p.succ</span>. Now p points to n1.',
+        lines: [54, 55],
+        render: () => renderLinkedRow(
+          vals.map((v,i)=>({id:'n'+i, value:v, state: i===2?'target':'normal'})),
+          {head:'n0', del:'n2', p:'n1'}
+        )
+      },
+      {
+        text: 'Now <span class="kbd">p.succ == del</span>. Re-link: <span class="kbd">p.succ = del.succ</span> — bypassing n2.',
+        lines: [57, 58],
+        render: () => renderLinkedRow(
+          [{id:'n0',value:10,state:'normal'},{id:'n1',value:20,state:'active'},{id:'n2',value:30,state:'removed'},{id:'n3',value:40,state:'normal'}],
+          {head:'n0', p:'n1', del:'n2'},
+          {edges: [
+            {from:'n0',to:'n1',kind:'next',color:'default'},
+            {from:'n1',to:'n3',kind:'next',color:'green'},
+            {from:'n2',to:'n3',kind:'next',color:'red',dashed:true},
+            {from:'n3',to:'__null_tail',kind:'next',color:'default'}
+          ]}
+        )
+      },
+      {
+        text: 'n2 is now unreachable. Deletion done in 2 link traversals + 1 pointer write.',
+        lines: [58],
+        render: () => renderLinkedRow(
+          [{id:'n0',value:10,state:'normal'},{id:'n1',value:20,state:'normal'},{id:'n3',value:40,state:'normal'}],
+          {head:'n0'}
+        )
+      }
+    ];
+  }
+};
+
+/* ============ SLL DELETE TAIL ============ */
+VIS['sll-delete-tail'] = {
+  codeId: 'sll',
+  build(){
+    const vals = [10, 20, 30];
+    return [
+      {
+        text: 'Call <span class="kbd">delete(n2)</span> where n2 is the tail. We walk until <span class="kbd">p.succ == del</span>.',
+        lines: [53],
+        render: () => renderLinkedRow(
+          vals.map((v,i)=>({id:'n'+i, value:v, state: i===2?'target':'normal'})),
+          {head:'n0', del:'n2', p:'n0'}
+        )
+      },
+      {
+        text: 'Advance p until <span class="kbd">p.succ == del</span>. p stops at n1.',
+        lines: [54, 55],
+        render: () => renderLinkedRow(
+          vals.map((v,i)=>({id:'n'+i, value:v, state: i===2?'target':'normal'})),
+          {head:'n0', del:'n2', p:'n1'}
+        )
+      },
+      {
+        text: 'Set <span class="kbd">p.succ = del.succ</span>. <span class="kbd">del.succ</span> is <span class="kbd">null</span>, so n1 becomes the new tail.',
+        lines: [57, 58],
+        render: () => renderLinkedRow(
+          [{id:'n0',value:10,state:'normal'},{id:'n1',value:20,state:'active'}],
+          {head:'n0', p:'n1'}
+        )
+      }
+    ];
+  }
+};
+
+/* ============ SLL SWAP ============ */
+VIS['sll-swap'] = {
+  codeId: 'sll',
+  build(){
+    return [
+      {
+        text: 'Initial state. We will swap the first two nodes.',
+        lines: [62],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'normal'},{id:'c',value:30,state:'normal'}],
+          {head:'a'}
+        )
+      },
+      {
+        text: 'Set <span class="kbd">a = head</span>, <span class="kbd">b = head.succ</span>.',
+        lines: [64, 65],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'active'},{id:'b',value:20,state:'active'},{id:'c',value:30,state:'normal'}],
+          {head:'a', a:'a', b:'b'}
+        )
+      },
+      {
+        text: '<span class="kbd">a.succ = b.succ</span> — a now skips over b and points to c.',
+        lines: [66],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'active'},{id:'b',value:20,state:'active'},{id:'c',value:30,state:'normal'}],
+          {head:'a', a:'a', b:'b'},
+          {edges: [
+            {from:'a',to:'c',kind:'next',color:'green'},
+            {from:'b',to:'c',kind:'next',color:'default'},
+            {from:'c',to:'__null_tail',kind:'next',color:'default'}
+          ]}
+        )
+      },
+      {
+        text: '<span class="kbd">b.succ = a</span> — b now points back to a.',
+        lines: [67],
+        render: () => renderLinkedRow(
+          [{id:'b',value:20,state:'active'},{id:'a',value:10,state:'active'},{id:'c',value:30,state:'normal'}],
+          {head:'a', a:'a', b:'b'},
+          {edges: [
+            {from:'b',to:'a',kind:'next',color:'green'},
+            {from:'a',to:'c',kind:'next',color:'default'},
+            {from:'c',to:'__null_tail',kind:'next',color:'default'}
+          ]}
+        )
+      },
+      {
+        text: '<span class="kbd">head = b</span> — the list now starts with the (former) second node.',
+        lines: [68],
+        render: () => renderLinkedRow(
+          [{id:'b',value:20,state:'normal'},{id:'a',value:10,state:'normal'},{id:'c',value:30,state:'normal'}],
+          {head:'b'}
+        )
+      }
+    ];
+  }
+};
+
+/* ============ DLL TRAVERSAL ============ */
+VIS['dll-traversal'] = {
+  codeId: 'dll',
+  build(){
+    const vals = [5, 12, 7, 9];
+    const ids = vals.map((_,i)=>'n'+i);
+    const frames = [];
+    frames.push({
+      text: 'Start: <span class="kbd">p = tail</span>. We position p on the last node and walk backward.',
+      lines: [15],
+      render: () => renderLinkedRow(
+        vals.map((v,i)=>({id:ids[i], value:v, state: i===vals.length-1?'active':'normal'})),
+        {head: ids[0], tail: ids[vals.length-1], p: ids[vals.length-1]},
+        {includeBack:true}
+      )
+    });
+    for (let i=vals.length-1; i>=0; i--){
+      frames.push({
+        text: `Print <span class="kbd">p.element = ${vals[i]}</span>.`,
+        lines: [16, 17],
+        render: () => renderLinkedRow(
+          vals.map((v,k)=>({id:ids[k], value:v, state: k===i?'active':'normal'})),
+          {head: ids[0], tail: ids[vals.length-1], p: ids[i]},
+          {includeBack:true}
+        )
+      });
+      frames.push({
+        text: `<span class="kbd">p = p.pred</span> — follow the back-pointer.`,
+        lines: [18],
+        render: () => renderLinkedRow(
+          vals.map((v,k)=>({id:ids[k], value:v, state: k===i-1?'active':'normal'})),
+          {head: ids[0], tail: ids[vals.length-1], p: i>0 ? ids[i-1] : 'null'},
+          {includeBack:true}
+        )
+      });
+    }
+    frames.push({
+      text: '<span class="kbd">p == null</span>, loop ends. Order printed: 9, 7, 12, 5.',
+      lines: [16, 19],
+      render: () => renderLinkedRow(
+        vals.map((v,k)=>({id:ids[k], value:v, state:'normal'})),
+        {head: ids[0], tail: ids[vals.length-1], p:'null'},
+        {includeBack:true}
+      )
+    });
+    return frames;
+  }
+};
+
+/* ============ DLL INSERT HEAD ============ */
+VIS['dll-insert-head'] = {
+  codeId: 'dll',
+  build(){
+    return [
+      {
+        text: 'Call <span class="kbd">insert(99, null)</span> — insert at the very front.',
+        lines: [22],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'normal'}],
+          {head:'a', tail:'b', pred:'null'},
+          {includeBack:true}
+        )
+      },
+      {
+        text: '<span class="kbd">succ = head</span> (because pred is null). Build a new node with pred=null, succ=a.',
+        lines: [23, 24],
+        render: () => renderLinkedRow(
+          [{id:'x',value:99,state:'new'},{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'normal'}],
+          {head:'a', tail:'b', node:'x', succ:'a'},
+          {includeBack:true,
+           edges:[
+            {from:'x',to:'a',kind:'next',color:'green'},
+            {from:'a',to:'b',kind:'next',color:'default'},
+            {from:'b',to:'__null_tail',kind:'next',color:'default'},
+            {from:'b',to:'a',kind:'prev',color:'default'},
+            {from:'__null_head',to:'x',kind:'prev',color:'default'}
+           ]}
+        )
+      },
+      {
+        text: '<span class="kbd">pred == null</span> → <span class="kbd">head = node</span>. And <span class="kbd">succ.pred = node</span> stitches the back-pointer.',
+        lines: [25, 28],
+        render: () => renderLinkedRow(
+          [{id:'x',value:99,state:'new'},{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'normal'}],
+          {head:'x', tail:'b'},
+          {includeBack:true}
+        )
+      }
+    ];
+  }
+};
+
+/* ============ DLL INSERT MID ============ */
+VIS['dll-insert-mid'] = {
+  codeId: 'dll',
+  build(){
+    return [
+      {
+        text: 'Call <span class="kbd">insert(99, a)</span> — insert between a (10) and b (20).',
+        lines: [22],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'target'},{id:'b',value:20,state:'normal'}],
+          {head:'a', tail:'b', pred:'a'},
+          {includeBack:true}
+        )
+      },
+      {
+        text: '<span class="kbd">succ = pred.succ</span> (i.e. b). Allocate the new node with both neighbours wired.',
+        lines: [23, 24],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'target'},{id:'x',value:99,state:'new'},{id:'b',value:20,state:'normal'}],
+          {head:'a', tail:'b', pred:'a', succ:'b', node:'x'},
+          {includeBack:true,
+           edges:[
+            {from:'a',to:'b',kind:'next',color:'default',dashed:true},
+            {from:'x',to:'b',kind:'next',color:'green'},
+            {from:'b',to:'__null_tail',kind:'next',color:'default'},
+            {from:'b',to:'a',kind:'prev',color:'default',dashed:true},
+            {from:'x',to:'a',kind:'prev',color:'green'},
+            {from:'__null_head',to:'a',kind:'prev',color:'default'}
+           ]}
+        )
+      },
+      {
+        text: 'Now write the neighbours: <span class="kbd">pred.succ = node</span> and <span class="kbd">succ.pred = node</span>.',
+        lines: [26, 28],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'normal'},{id:'x',value:99,state:'new'},{id:'b',value:20,state:'normal'}],
+          {head:'a', tail:'b'},
+          {includeBack:true}
+        )
+      }
+    ];
+  }
+};
+
+/* ============ DLL INSERT TAIL ============ */
+VIS['dll-insert-tail'] = {
+  codeId: 'dll',
+  build(){
+    return [
+      {
+        text: 'Call <span class="kbd">insert(99, b)</span> where b is the tail. <span class="kbd">pred.succ</span> is null.',
+        lines: [22, 23],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'target'}],
+          {head:'a', tail:'b', pred:'b'},
+          {includeBack:true}
+        )
+      },
+      {
+        text: '<span class="kbd">succ = pred.succ = null</span>. Build new node, point its pred to b.',
+        lines: [23, 24],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'target'},{id:'x',value:99,state:'new'}],
+          {head:'a', tail:'b', pred:'b', node:'x', succ:'null'},
+          {includeBack:true,
+           edges:[
+            {from:'a',to:'b',kind:'next',color:'default'},
+            {from:'b',to:'x',kind:'next',color:'green',dashed:true},
+            {from:'x',to:'__null_tail',kind:'next',color:'default'},
+            {from:'b',to:'a',kind:'prev',color:'default'},
+            {from:'x',to:'b',kind:'prev',color:'green'},
+            {from:'__null_head',to:'a',kind:'prev',color:'default'}
+           ]}
+        )
+      },
+      {
+        text: '<span class="kbd">pred.succ = node</span> and, because succ is null, <span class="kbd">tail = node</span>.',
+        lines: [26, 27],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'normal'},{id:'x',value:99,state:'new'}],
+          {head:'a', tail:'x'},
+          {includeBack:true}
+        )
+      }
+    ];
+  }
+};
+
+/* ============ DLL DELETE HEAD ============ */
+VIS['dll-delete-head'] = {
+  codeId: 'dll',
+  build(){
+    return [
+      {
+        text: 'Call <span class="kbd">delete(a)</span> where a is the head.',
+        lines: [31],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'target'},{id:'b',value:20,state:'normal'},{id:'c',value:30,state:'normal'}],
+          {head:'a', tail:'c', del:'a'},
+          {includeBack:true}
+        )
+      },
+      {
+        text: '<span class="kbd">del.pred == null</span> → <span class="kbd">head = del.succ</span> (b).',
+        lines: [33],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'removed'},{id:'b',value:20,state:'active'},{id:'c',value:30,state:'normal'}],
+          {head:'b', tail:'c', del:'a'},
+          {includeBack:true,
+           edges:[
+            {from:'b',to:'c',kind:'next',color:'default'},
+            {from:'c',to:'__null_tail',kind:'next',color:'default'},
+            {from:'c',to:'b',kind:'prev',color:'default'},
+            {from:'__null_head',to:'b',kind:'prev',color:'green'}
+           ]}
+        )
+      },
+      {
+        text: '<span class="kbd">del.succ.pred = del.pred = null</span>. Severed cleanly.',
+        lines: [36],
+        render: () => renderLinkedRow(
+          [{id:'b',value:20,state:'normal'},{id:'c',value:30,state:'normal'}],
+          {head:'b', tail:'c'},
+          {includeBack:true}
+        )
+      }
+    ];
+  }
+};
+
+/* ============ DLL DELETE MID ============ */
+VIS['dll-delete-mid'] = {
+  codeId: 'dll',
+  build(){
+    return [
+      {
+        text: 'Call <span class="kbd">delete(b)</span>. Both <span class="kbd">del.pred</span> and <span class="kbd">del.succ</span> are non-null.',
+        lines: [31],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'target'},{id:'c',value:30,state:'normal'}],
+          {head:'a', tail:'c', del:'b'},
+          {includeBack:true}
+        )
+      },
+      {
+        text: '<span class="kbd">del.pred.succ = del.succ</span> — a now skips over b to c.',
+        lines: [34],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'active'},{id:'b',value:20,state:'removed'},{id:'c',value:30,state:'normal'}],
+          {head:'a', tail:'c', del:'b'},
+          {includeBack:true,
+           edges:[
+            {from:'a',to:'c',kind:'next',color:'green'},
+            {from:'c',to:'__null_tail',kind:'next',color:'default'},
+            {from:'c',to:'b',kind:'prev',color:'default'},
+            {from:'b',to:'a',kind:'prev',color:'default'},
+            {from:'__null_head',to:'a',kind:'prev',color:'default'}
+           ]}
+        )
+      },
+      {
+        text: '<span class="kbd">del.succ.pred = del.pred</span> — c now points back to a.',
+        lines: [36],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'normal'},{id:'c',value:30,state:'normal'}],
+          {head:'a', tail:'c'},
+          {includeBack:true}
+        )
+      }
+    ];
+  }
+};
+
+/* ============ DLL DELETE TAIL ============ */
+VIS['dll-delete-tail'] = {
+  codeId: 'dll',
+  build(){
+    return [
+      {
+        text: 'Call <span class="kbd">delete(c)</span> where c is the tail. <span class="kbd">del.succ == null</span>.',
+        lines: [31],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'normal'},{id:'c',value:30,state:'target'}],
+          {head:'a', tail:'c', del:'c'},
+          {includeBack:true}
+        )
+      },
+      {
+        text: '<span class="kbd">del.pred.succ = del.succ = null</span> — b\'s succ becomes null.',
+        lines: [34],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'active'},{id:'c',value:30,state:'removed'}],
+          {head:'a', tail:'c', del:'c'},
+          {includeBack:true,
+           edges:[
+            {from:'a',to:'b',kind:'next',color:'default'},
+            {from:'b',to:'__null_tail',kind:'next',color:'green'},
+            {from:'b',to:'a',kind:'prev',color:'default'},
+            {from:'c',to:'b',kind:'prev',color:'default'},
+            {from:'__null_head',to:'a',kind:'prev',color:'default'}
+           ]}
+        )
+      },
+      {
+        text: '<span class="kbd">del.succ == null</span> → <span class="kbd">tail = del.pred</span> (b).',
+        lines: [35],
+        render: () => renderLinkedRow(
+          [{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'normal'}],
+          {head:'a', tail:'b'},
+          {includeBack:true}
+        )
+      }
+    ];
+  }
+};
+
+/* ============ STACK ARRAY PUSH ============ */
+VIS['stack-array-push'] = {
+  codeId: 'array-stack',
+  build(){
+    return [
+      {
+        text: 'Initial: capacity 5, top = 1, stack contains [10, 20].',
+        lines: [24],
+        render: () => renderStackArray({slots:[{value:10},{value:20},null,null,null], top:1, capacity:5})
+      },
+      {
+        text: 'Call <span class="kbd">push(30)</span>. First check the capacity guard.',
+        lines: [25],
+        render: () => renderStackArray({slots:[{value:10},{value:20},null,null,null], top:1, capacity:5})
+      },
+      {
+        text: '<span class="kbd">data[++top] = 30</span> — top becomes 2 and slot [2] is written.',
+        lines: [26],
+        render: () => renderStackArray({slots:[{value:10},{value:20},{value:30,state:'new'},null,null], top:2, capacity:5})
+      },
+      {
+        text: 'Push done. Stack now has 3 elements; top is at index 2.',
+        lines: [26],
+        render: () => renderStackArray({slots:[{value:10},{value:20},{value:30}, null, null], top:2, capacity:5})
+      }
+    ];
+  }
+};
+
+/* ============ STACK ARRAY POP ============ */
+VIS['stack-array-pop'] = {
+  codeId: 'array-stack',
+  build(){
+    return [
+      {
+        text: 'Initial: stack = [10, 20, 30], top = 2.',
+        lines: [29],
+        render: () => renderStackArray({slots:[{value:10},{value:20},{value:30},null,null], top:2, capacity:5})
+      },
+      {
+        text: '<span class="kbd">isEmpty()</span> is false — proceed.',
+        lines: [30],
+        render: () => renderStackArray({slots:[{value:10},{value:20},{value:30,state:'target'},null,null], top:2, capacity:5})
+      },
+      {
+        text: 'Read <span class="kbd">v = data[top]</span> = 30.',
+        lines: [31],
+        render: () => renderStackArray({slots:[{value:10},{value:20},{value:30,state:'target'},null,null], top:2, capacity:5})
+      },
+      {
+        text: '<span class="kbd">data[top--] = null</span> — clear the slot and decrement top.',
+        lines: [32],
+        render: () => renderStackArray({slots:[{value:10},{value:20},null,null,null], top:1, capacity:5})
+      },
+      {
+        text: 'Return v (30). The slot was cleared to help GC.',
+        lines: [33],
+        render: () => renderStackArray({slots:[{value:10},{value:20},null,null,null], top:1, capacity:5})
+      }
+    ];
+  }
+};
+
+/* ============ STACK LIST PUSH ============ */
+VIS['stack-list-push'] = {
+  codeId: 'list-stack',
+  build(){
+    return [
+      {
+        text: 'Initial: top → 20 → 10 → ∅.',
+        lines: [25],
+        render: () => renderStackList({nodes:[{id:'a',value:20,state:'normal'},{id:'b',value:10,state:'normal'}], topId:'a'})
+      },
+      {
+        text: '<span class="kbd">push(30)</span>: build a new Node whose <span class="kbd">succ</span> is the current top.',
+        lines: [26],
+        render: () => renderStackList({nodes:[{id:'x',value:30,state:'new'},{id:'a',value:20,state:'normal'},{id:'b',value:10,state:'normal'}], topId:'a'})
+      },
+      {
+        text: 'Reassign <span class="kbd">top</span> to the new node.',
+        lines: [26],
+        render: () => renderStackList({nodes:[{id:'x',value:30,state:'new'},{id:'a',value:20,state:'normal'},{id:'b',value:10,state:'normal'}], topId:'x'})
+      }
+    ];
+  }
+};
+
+/* ============ STACK LIST POP ============ */
+VIS['stack-list-pop'] = {
+  codeId: 'list-stack',
+  build(){
+    return [
+      {
+        text: 'Initial: top → 30 → 20 → 10 → ∅.',
+        lines: [29],
+        render: () => renderStackList({nodes:[{id:'x',value:30,state:'normal'},{id:'a',value:20,state:'normal'},{id:'b',value:10,state:'normal'}], topId:'x'})
+      },
+      {
+        text: 'Read <span class="kbd">v = top.element = 30</span>.',
+        lines: [30, 31],
+        render: () => renderStackList({nodes:[{id:'x',value:30,state:'target'},{id:'a',value:20,state:'normal'},{id:'b',value:10,state:'normal'}], topId:'x'})
+      },
+      {
+        text: '<span class="kbd">top = top.succ</span> — unlink the head node.',
+        lines: [32],
+        render: () => renderStackList({nodes:[{id:'a',value:20,state:'active'},{id:'b',value:10,state:'normal'}], topId:'a'})
+      },
+      {
+        text: 'Return v (30). The popped node is unreferenced and will be GC\'d.',
+        lines: [33],
+        render: () => renderStackList({nodes:[{id:'a',value:20,state:'normal'},{id:'b',value:10,state:'normal'}], topId:'a'})
+      }
+    ];
+  }
+};
+
+/* ============ QUEUE NAIVE REMOVE ============ */
+VIS['queue-naive-remove'] = {
+  codeId: null,
+  build(){
+    return [
+      {
+        text: 'Naive: front is always at index 0. Initial: [10, 20, 30, 40], size = 4.',
+        lines: [],
+        render: () => renderQueueArray({slots:[{value:10},{value:20},{value:30},{value:40},null], front:0, rear:3, size:4, capacity:5})
+      },
+      {
+        text: 'removeFirst returns data[0] = 10 — and now every other element must shift left.',
+        lines: [],
+        render: () => renderQueueArray({slots:[{value:10,state:'target'},{value:20},{value:30},{value:40},null], front:0, rear:3, size:4, capacity:5})
+      },
+      {
+        text: 'Shift 20 → [0].',
+        lines: [],
+        render: () => renderQueueArray({slots:[{value:20,state:'active'},{value:20,state:'removed'},{value:30},{value:40},null], front:0, rear:3, size:4, capacity:5})
+      },
+      {
+        text: 'Shift 30 → [1].',
+        lines: [],
+        render: () => renderQueueArray({slots:[{value:20},{value:30,state:'active'},{value:30,state:'removed'},{value:40},null], front:0, rear:3, size:4, capacity:5})
+      },
+      {
+        text: 'Shift 40 → [2]. That\'s already 3 writes for one dequeue — O(n) work.',
+        lines: [],
+        render: () => renderQueueArray({slots:[{value:20},{value:30},{value:40,state:'active'},{value:40,state:'removed'},null], front:0, rear:3, size:4, capacity:5})
+      },
+      {
+        text: 'Decrement size, clear the old tail slot. This is why the naive array is unacceptable.',
+        lines: [],
+        render: () => renderQueueArray({slots:[{value:20},{value:30},{value:40},null,null], front:0, rear:2, size:3, capacity:5})
+      }
+    ];
+  }
+};
+
+/* ============ QUEUE CYCLIC ADD ============ */
+VIS['queue-cyclic-add'] = {
+  codeId: 'array-queue',
+  build(){
+    return [
+      {
+        text: 'Capacity 5. After some operations: front=3, rear=4, size=2.',
+        lines: [32],
+        render: () => renderQueueArray({slots:[null,null,null,{value:10},{value:20},], front:3, rear:4, size:2, capacity:5})
+      },
+      {
+        text: 'Call <span class="kbd">addLast(30)</span>. Compute <span class="kbd">rear = (rear+1) % capacity = (4+1)%5 = 0</span> — wrap!',
+        lines: [34],
+        render: () => renderQueueArray({slots:[null,null,null,{value:10},{value:20}], front:3, rear:0, size:2, capacity:5})
+      },
+      {
+        text: 'Write <span class="kbd">data[rear] = 30</span>. The buffer is treated as a ring.',
+        lines: [35],
+        render: () => renderQueueArray({slots:[{value:30,state:'new'},null,null,{value:10},{value:20}], front:3, rear:0, size:2, capacity:5})
+      },
+      {
+        text: 'Increment size to 3. No shifting was needed.',
+        lines: [36],
+        render: () => renderQueueArray({slots:[{value:30},null,null,{value:10},{value:20}], front:3, rear:0, size:3, capacity:5})
+      }
+    ];
+  }
+};
+
+/* ============ QUEUE CYCLIC REMOVE ============ */
+VIS['queue-cyclic-remove'] = {
+  codeId: 'array-queue',
+  build(){
+    return [
+      {
+        text: 'State: front=3, rear=0, size=3, contents in order are 10, 20, 30.',
+        lines: [39],
+        render: () => renderQueueArray({slots:[{value:30},null,null,{value:10},{value:20}], front:3, rear:0, size:3, capacity:5})
+      },
+      {
+        text: '<span class="kbd">v = data[front] = 10</span>.',
+        lines: [41],
+        render: () => renderQueueArray({slots:[{value:30},null,null,{value:10,state:'target'},{value:20}], front:3, rear:0, size:3, capacity:5})
+      },
+      {
+        text: 'Clear the slot and advance: <span class="kbd">front = (front+1) % 5 = 4</span>.',
+        lines: [42, 43],
+        render: () => renderQueueArray({slots:[{value:30},null,null,null,{value:20}], front:4, rear:0, size:3, capacity:5})
+      },
+      {
+        text: 'Decrement size to 2. Return 10. No shifting — O(1).',
+        lines: [44, 45],
+        render: () => renderQueueArray({slots:[{value:30},null,null,null,{value:20}], front:4, rear:0, size:2, capacity:5})
+      }
+    ];
+  }
+};
+
+/* ============ QUEUE LIST ADD ============ */
+VIS['queue-list-add'] = {
+  codeId: 'list-queue',
+  build(){
+    return [
+      {
+        text: 'Initial: front → 10 → 20 → ∅. rear points at 20.',
+        lines: [32],
+        render: () => renderQueueList({nodes:[{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'normal'}], frontId:'a', rearId:'b'})
+      },
+      {
+        text: 'Build a new node <span class="kbd">n = new Node(30, null)</span>.',
+        lines: [33],
+        render: () => renderQueueList({nodes:[{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'normal'},{id:'x',value:30,state:'new'}], frontId:'a', rearId:'b'})
+      },
+      {
+        text: 'Queue is non-empty → <span class="kbd">rear.succ = n</span>. The new node is linked at the end.',
+        lines: [35],
+        render: () => renderQueueList({nodes:[{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'active'},{id:'x',value:30,state:'new'}], frontId:'a', rearId:'b'})
+      },
+      {
+        text: 'Advance rear: <span class="kbd">rear = n</span>.',
+        lines: [36, 37],
+        render: () => renderQueueList({nodes:[{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'normal'},{id:'x',value:30,state:'new'}], frontId:'a', rearId:'x'})
+      }
+    ];
+  }
+};
+
+/* ============ QUEUE LIST REMOVE ============ */
+VIS['queue-list-remove'] = {
+  codeId: 'list-queue',
+  build(){
+    return [
+      {
+        text: 'Initial: front → 10 → 20 → 30 → ∅.',
+        lines: [40],
+        render: () => renderQueueList({nodes:[{id:'a',value:10,state:'normal'},{id:'b',value:20,state:'normal'},{id:'c',value:30,state:'normal'}], frontId:'a', rearId:'c'})
+      },
+      {
+        text: 'Read <span class="kbd">v = front.element = 10</span>.',
+        lines: [41, 42],
+        render: () => renderQueueList({nodes:[{id:'a',value:10,state:'target'},{id:'b',value:20,state:'normal'},{id:'c',value:30,state:'normal'}], frontId:'a', rearId:'c'})
+      },
+      {
+        text: 'Advance: <span class="kbd">front = front.succ</span>.',
+        lines: [43],
+        render: () => renderQueueList({nodes:[{id:'b',value:20,state:'active'},{id:'c',value:30,state:'normal'}], frontId:'b', rearId:'c'})
+      },
+      {
+        text: 'If <span class="kbd">front == null</span> we\'d clear rear too. Decrement size, return v.',
+        lines: [44, 45, 46],
+        render: () => renderQueueList({nodes:[{id:'b',value:20,state:'normal'},{id:'c',value:30,state:'normal'}], frontId:'b', rearId:'c'})
+      }
+    ];
+  }
+};
+
+/* ============================================================
+   VISUALIZER instance binder
+   ============================================================ */
+function bindVisualizer(host, vizId){
+  const def = VIS[vizId];
+  if (!def){ host.innerHTML = `<div style="color:var(--red)">No visualizer: ${vizId}</div>`; return; }
+  const frames = def.build();
+  let idx = 0, autoTimer = null;
+
+  host.innerHTML = `
+    <div class="viz-canvas"></div>
+    <div class="viz-step-text"></div>
+    <div class="viz-controls">
+      <button class="prev">⟨ Prev</button>
+      <span class="viz-step-counter"></span>
+      <button class="next">Next ⟩</button>
+      <button class="auto primary">▶ Auto Play</button>
+      <button class="reset">↺ Reset</button>
+    </div>`;
+
+  const canvas = host.querySelector('.viz-canvas');
+  const text = host.querySelector('.viz-step-text');
+  const counter = host.querySelector('.viz-step-counter');
+  const btnPrev = host.querySelector('.prev');
+  const btnNext = host.querySelector('.next');
+  const btnAuto = host.querySelector('.auto');
+  const btnReset = host.querySelector('.reset');
+
+  function render(){
+    const f = frames[idx];
+    canvas.innerHTML = f.render();
+    text.innerHTML = f.text;
+    counter.textContent = `Step ${idx+1} of ${frames.length}`;
+    btnPrev.disabled = idx === 0;
+    btnNext.disabled = idx === frames.length-1;
+    if (def.codeId) setActiveLines(def.codeId, f.lines || []);
+  }
+  function stopAuto(){
+    if (autoTimer){ clearInterval(autoTimer); autoTimer = null; btnAuto.textContent = '▶ Auto Play'; }
+  }
+  btnPrev.addEventListener('click', () => { stopAuto(); if (idx>0){idx--; render();} });
+  btnNext.addEventListener('click', () => { stopAuto(); if (idx<frames.length-1){idx++; render();} });
+  btnReset.addEventListener('click', () => { stopAuto(); idx=0; render(); });
+  btnAuto.addEventListener('click', () => {
+    if (autoTimer){ stopAuto(); return; }
+    btnAuto.textContent = '⏸ Pause';
+    autoTimer = setInterval(() => {
+      if (idx >= frames.length-1){ stopAuto(); return; }
+      idx++; render();
+    }, 1200);
+  });
+
+  // when visualizer is hovered/focused, sync the code highlight
+  host.addEventListener('mouseenter', () => { if (def.codeId) setActiveLines(def.codeId, frames[idx].lines || []); });
+
+  render();
+}
+
+/* ============================================================
+   RPN EVALUATOR
+   ============================================================ */
+(function setupRPN(){
+  const input = document.getElementById('rpn-input');
+  const btn = document.getElementById('rpn-eval');
+  const reset = document.getElementById('rpn-reset');
+  const out = document.getElementById('rpn-output');
+  const vizHost = document.getElementById('rpn-viz');
+
+  function makeFrames(expr){
+    const tokens = expr.trim().split(/\s+/).filter(Boolean);
+    if (!tokens.length) return {frames:[], error:'Empty expression'};
+    const frames = [];
+    const stack = [];
+
+    frames.push({
+      text: `Starting with empty stack. Tokens: <span class="kbd">${escapeHTML(tokens.join(' '))}</span>`,
+      render: () => renderStackList({nodes:[], topId:null})
+    });
+
+    for (let i=0; i<tokens.length; i++){
+      const tk = tokens[i];
+      if (/^-?\d+(\.\d+)?$/.test(tk)){
+        const n = Number(tk);
+        stack.push(n);
+        const snap = stack.slice().reverse().map((v,k)=>({id:'s'+k+'_'+i, value:v, state: k===0?'new':'normal'}));
+        frames.push({
+          text: `Token <span class="kbd">${tk}</span> is a number — push it.`,
+          render: () => renderStackList({nodes: snap, topId: snap[0]?.id || null})
+        });
+      } else if (['+','-','*','/'].includes(tk)){
+        if (stack.length < 2) return {frames, error: `Operator '${tk}' needs two operands but stack has ${stack.length}.`};
+        const b = stack.pop();
+        const a = stack.pop();
+        let r;
+        if (tk === '+') r = a + b;
+        else if (tk === '-') r = a - b;
+        else if (tk === '*') r = a * b;
+        else {
+          if (b === 0) return {frames, error: 'Division by zero.'};
+          r = (Number.isInteger(a) && Number.isInteger(b)) ? Math.trunc(a / b) : a / b;
+        }
+        // show pop step
+        const popped = stack.slice().reverse().map((v,k)=>({id:'p'+k+'_'+i, value:v, state:'normal'}));
+        const beforePop = [...popped, {id:'pa_'+i, value:a, state:'target'}];
+        beforePop.unshift({id:'pb_'+i, value:b, state:'target'});
+        frames.push({
+          text: `Token <span class="kbd">${tk}</span>: pop ${b}, pop ${a}; compute <span class="kbd">${a} ${tk} ${b} = ${r}</span>.`,
+          render: () => renderStackList({nodes: beforePop, topId: beforePop[0].id})
+        });
+        stack.push(r);
+        const snap = stack.slice().reverse().map((v,k)=>({id:'r'+k+'_'+i, value:v, state: k===0?'new':'normal'}));
+        frames.push({
+          text: `Push the result <span class="kbd">${r}</span>.`,
+          render: () => renderStackList({nodes: snap, topId: snap[0]?.id || null})
+        });
+      } else {
+        return {frames, error: `Unknown token '${tk}'.`};
+      }
+    }
+    if (stack.length !== 1) return {frames, error:`Expression ended with ${stack.length} values on the stack (expected 1).`};
+    return {frames, result: stack[0]};
+  }
+
+  let frames = [], idx = 0, autoTimer = null;
+
+  function ensureHostUI(){
+    vizHost.innerHTML = `
+      <div class="viz-canvas"></div>
+      <div class="viz-step-text"></div>
+      <div class="viz-controls">
+        <button class="prev">⟨ Prev</button>
+        <span class="viz-step-counter"></span>
+        <button class="next">Next ⟩</button>
+        <button class="auto primary">▶ Auto Play</button>
+      </div>`;
+  }
+
+  function renderRPN(){
+    const canvas = vizHost.querySelector('.viz-canvas');
+    const text = vizHost.querySelector('.viz-step-text');
+    const counter = vizHost.querySelector('.viz-step-counter');
+    if (!frames.length){
+      canvas.innerHTML = renderStackList({nodes:[], topId:null});
+      text.innerHTML = 'Press <strong>Evaluate</strong> to run an expression.';
+      counter.textContent = '';
+      return;
+    }
+    const f = frames[idx];
+    canvas.innerHTML = f.render();
+    text.innerHTML = f.text;
+    counter.textContent = `Step ${idx+1} of ${frames.length}`;
+    vizHost.querySelector('.prev').disabled = idx === 0;
+    vizHost.querySelector('.next').disabled = idx === frames.length-1;
+  }
+
+  function stopAuto(){
+    if (autoTimer){ clearInterval(autoTimer); autoTimer = null; const b = vizHost.querySelector('.auto'); if (b) b.textContent = '▶ Auto Play'; }
+  }
+
+  function bindControls(){
+    vizHost.querySelector('.prev').addEventListener('click', () => { stopAuto(); if (idx>0){idx--; renderRPN();} });
+    vizHost.querySelector('.next').addEventListener('click', () => { stopAuto(); if (idx<frames.length-1){idx++; renderRPN();} });
+    const ab = vizHost.querySelector('.auto');
+    ab.addEventListener('click', () => {
+      if (autoTimer){ stopAuto(); return; }
+      ab.textContent = '⏸ Pause';
+      autoTimer = setInterval(() => {
+        if (idx >= frames.length-1){ stopAuto(); return; }
+        idx++; renderRPN();
+      }, 1200);
+    });
+  }
+
+  function evaluate(){
+    stopAuto();
+    const r = makeFrames(input.value || '');
+    frames = r.frames; idx = 0;
+    ensureHostUI();
+    bindControls();
+    renderRPN();
+    if (r.error){
+      out.textContent = `✗ ${r.error}`;
+      out.classList.add('err');
+    } else {
+      out.textContent = `✓ Result: ${r.result}`;
+      out.classList.remove('err');
+    }
+  }
+  btn.addEventListener('click', evaluate);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') evaluate(); });
+  reset.addEventListener('click', () => {
+    stopAuto();
+    input.value = '';
+    frames = []; idx = 0;
+    ensureHostUI();
+    bindControls();
+    renderRPN();
+    out.textContent = 'Enter an RPN expression and press Evaluate.';
+    out.classList.remove('err');
+  });
+
+  // initial UI
+  ensureHostUI();
+  bindControls();
+  renderRPN();
+})();
+
+/* ============================================================
+   PAGE BOOTSTRAP
+   ============================================================ */
+function init(){
+  // Render shared code blocks (those with data-code)
+  document.querySelectorAll('.codeblock[data-code]').forEach(host => {
+    renderCodeBlock(host, host.dataset.code);
+  });
+
+  // For section-level codeblocks declared inline as data-code, we need shared ones
+  // For visualizer-driven highlighting, we need a code block to exist somewhere per codeId.
+  // Inject any missing code blocks at the end of their section card (collapsed style).
+  const visIds = new Set(Object.values(VIS).map(v => v.codeId).filter(Boolean));
+  const presentCodeIds = new Set([...document.querySelectorAll('.codeblock[data-code]')].map(el => el.dataset.code));
+  visIds.forEach(cid => {
+    if (!presentCodeIds.has(cid)){
+      // append to first card that mentions this in its visualizers — fallback: append to last card before cheat
+      const target = document.querySelector('#cheat');
+      if (target){
+        const host = document.createElement('div');
+        host.classList.add('codeblock');
+        host.dataset.code = cid;
+        host.style.display = 'none';
+        target.parentNode.insertBefore(host, target);
+        renderCodeBlock(host, cid);
+      }
+    }
+  });
+
+  // Bind visualizers
+  document.querySelectorAll('[data-viz]').forEach(host => {
+    bindVisualizer(host, host.dataset.viz);
+  });
+
+  // Scroll reveal
+  const cards = document.querySelectorAll('.card');
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting){
+          e.target.classList.add('in');
+        }
+      });
+    }, {threshold:.08});
+    cards.forEach(c => io.observe(c));
+  } else {
+    cards.forEach(c => c.classList.add('in'));
+  }
+
+  // Active sidebar link via IntersectionObserver
+  const sections = document.querySelectorAll('section.card, .card[id]');
+  const links = document.querySelectorAll('.sb-link');
+  const linkFor = id => document.querySelector(`.sb-link[href="#${id}"]`);
+  if ('IntersectionObserver' in window){
+    const io2 = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting){
+          const id = e.target.id;
+          if (!id) return;
+          links.forEach(l => l.classList.remove('active'));
+          const a = linkFor(id);
+          if (a) a.classList.add('active');
+        }
+      });
+    }, {rootMargin:'-30% 0px -55% 0px', threshold:0});
+    sections.forEach(s => { if (s.id) io2.observe(s); });
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      if (target){
+        e.preventDefault();
+        target.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+        // close sidebar on mobile
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('sb-backdrop').classList.remove('show');
+      }
+    });
+  });
+
+  // Scroll progress
+  const progress = document.getElementById('scroll-progress');
+  const top = document.getElementById('to-top');
+  function onScroll(){
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const p = h > 0 ? (window.scrollY / h) * 100 : 0;
+    progress.style.width = p + '%';
+    if (window.scrollY > 300) top.classList.add('show'); else top.classList.remove('show');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  top.addEventListener('click', () => window.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
+
+  // Hamburger
+  const sb = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sb-backdrop');
+  document.getElementById('hamburger').addEventListener('click', () => {
+    const open = sb.classList.toggle('open');
+    backdrop.classList.toggle('show', open);
+  });
+  backdrop.addEventListener('click', () => {
+    sb.classList.remove('open');
+    backdrop.classList.remove('show');
+  });
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+}
+
+if (document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
